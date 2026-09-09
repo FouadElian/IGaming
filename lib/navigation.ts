@@ -1,7 +1,7 @@
-export const SITE_NAME = "iGaming Platform";
+export const SITE_NAME = "BRRR Games";
 
 export function contactEmail(): string {
-  return process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@example.com";
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@brrrgames.com";
 }
 
 export type NavLeaf = {

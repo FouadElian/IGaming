@@ -1,102 +1,71 @@
 import Link from "next/link";
-import { ArrowRight, Cpu, Rocket, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Section, PlusMark } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealItem, RevealStagger } from "@/components/ui/Reveal";
 
-const featured = [
+const options = [
   {
     href: "/solutions/turnkey",
-    label: "Turnkey",
-    title: "Launch a fully licensed brand in 8 weeks",
-    body: "Casino, sportsbook, payments, KYC, support and a managed service team — operating under your brand.",
-    icon: Rocket,
-    accent: "from-accent/30 to-accent-deep/10",
+    title: "Turnkey Casino",
+    body: "Launches a fully licensed brand in 8 weeks — games, payments, KYC and a managed service team under your brand.",
   },
   {
     href: "/solutions/casino-api",
-    label: "Casino API",
-    title: "Plug 12,000+ games into your platform",
-    body: "Single REST/WebSocket integration, one wallet, one settlement layer, one certification track.",
-    icon: Cpu,
-    accent: "from-accent-2/25 to-accent-2/5",
+    title: "Casino Integration",
+    body: "Plugs 12,000+ games into your existing platform through one REST/WebSocket integration and one settlement layer.",
+  },
+  {
+    href: "/solutions/turnkey",
+    title: "Turnkey Sportsbook",
+    body: "Ships odds, risk management and trader tools across 60+ sports on a platform you do not have to operate.",
   },
   {
     href: "/solutions/aml-kyc",
-    label: "AML &amp; KYC",
-    title: "Compliance that doesn&rsquo;t slow conversion",
-    body: "Risk-based onboarding, sanctions and PEP screening, ongoing monitoring built into the player journey.",
-    icon: ShieldCheck,
-    accent: "from-accent/25 to-accent-2/15",
+    title: "Crypto Casino",
+    body: "Runs native crypto wallets and on-chain payouts with risk-based onboarding built into the player journey.",
   },
 ] as const;
 
 export function Solutions() {
   return (
-    <section className="relative border-b border-border/60 py-24 sm:py-32">
+    <Section tone="light">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionHeading
-            eyebrow="Solutions"
-            title="Outcomes, not just software"
-            description="Three of the most common engagements — wired to your business goals from week one."
-            className="max-w-2xl"
-          />
-          <Link
-            href="/solutions/turnkey"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-          >
-            See all solutions
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
+        <SectionHeading
+          title="Deployment Options"
+          description="Choose between a turnkey solution or integration. Our solution packages include games, payments, and technical support, all built to work around your existing licence."
+        />
 
         <RevealStagger
           as="ul"
-          stagger={0.08}
-          className="mt-14 grid gap-5 lg:grid-cols-3"
+          stagger={0.06}
+          className="mt-14 grid gap-5 sm:grid-cols-2"
         >
-          {featured.map(({ href, label, title, body, icon: Icon, accent }) => (
-            <RevealItem as="li" key={href}>
+          {options.map(({ href, title, body }) => (
+            <RevealItem as="li" key={title}>
               <Link
                 href={href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface/55 p-8 transition-all duration-500 hover:border-accent/50"
+                className="group relative flex h-full min-h-[13rem] overflow-hidden rounded-card bg-surface transition-colors hover:bg-surface-2"
               >
-                <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-60 ${accent}`}
-                />
-                <div
-                  className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full opacity-50 blur-3xl transition-opacity group-hover:opacity-90"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(168,92,247,0.45), transparent 60%)",
-                  }}
-                />
-                <div className="relative flex h-full flex-col">
-                  <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-strong">
-                    <span className="inline-flex size-9 items-center justify-center rounded-full border border-border-strong bg-background/70 text-accent">
-                      <Icon className="size-4" />
-                    </span>
-                    {label}
-                  </div>
-                  <h3 className="mt-8 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
-                    {title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-strong">
+                {/* Stand-in for the product render, bled to the card's left edge. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-0 w-[34%] overflow-hidden"
+                >
+                  <span className="absolute -inset-[15%] bg-brand-sweep transition-transform duration-500 group-hover:scale-105" />
+                </span>
+                <div className="relative ml-[38%] w-full py-7 pr-7">
+                  <h3 className="display-md text-foreground">{title}</h3>
+                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
                     {body}
                   </p>
-                  <div className="mt-auto flex items-center gap-2 pt-10 text-sm font-medium text-foreground">
-                    <span className="opacity-80 transition-opacity group-hover:opacity-100">
-                      Learn more
-                    </span>
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </div>
                 </div>
+                <PlusMark className="absolute bottom-6 left-[38%]" />
               </Link>
             </RevealItem>
           ))}
         </RevealStagger>
       </Container>
-    </section>
+    </Section>
   );
 }

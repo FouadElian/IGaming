@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type RevealProps = {
   children: ReactNode;
@@ -22,6 +23,7 @@ export function Reveal({
   as = "div",
   once = true,
 }: RevealProps) {
+  const hydrated = useHydrated();
   const variants: Variants = {
     hidden: { opacity: 0, y, filter: "blur(6px)" },
     show: {
@@ -39,8 +41,12 @@ export function Reveal({
       className={className}
       variants={variants}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, margin: "-80px" }}
+      {...(hydrated
+        ? {
+            whileInView: "show" as const,
+            viewport: { once, margin: "-80px" },
+          }
+        : { animate: "hidden" as const })}
     >
       {children}
     </MotionTag>
@@ -60,17 +66,22 @@ export function RevealStagger({
   as?: "div" | "ul" | "ol" | "section";
   once?: boolean;
 }) {
+  const hydrated = useHydrated();
   const MotionTag = motion[as];
   return (
     <MotionTag
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, margin: "-80px" }}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: stagger } },
       }}
+      {...(hydrated
+        ? {
+            whileInView: "show" as const,
+            viewport: { once, margin: "-80px" },
+          }
+        : { animate: "hidden" as const })}
     >
       {children}
     </MotionTag>

@@ -1,0 +1,264 @@
+{
+  "branding": {
+    "colorScheme": "dark",
+    "fonts": [
+      {
+        "family": "TT Turns Trial",
+        "role": "body"
+      },
+      {
+        "family": "Onweer Var",
+        "role": "unknown"
+      }
+    ],
+    "colors": {
+      "primary": "#E80037",
+      "accent": "#E80037",
+      "background": "#000000",
+      "textPrimary": "#000000",
+      "link": "#26D76D"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "TT Turns Trial",
+        "heading": "TT Turns Trial"
+      },
+      "fontStacks": {
+        "heading": [
+          "Onweer Var",
+          "Onweer Fallback",
+          "sans-serif"
+        ],
+        "body": [
+          "TT Turns Trial",
+          "TT Turns Fallback",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "Onweer Var",
+          "Onweer Fallback",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "110.873px",
+        "h2": "110.873px",
+        "body": "60.4762px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 10,
+      "borderRadius": "0px"
+    },
+    "components": {
+      "input": {
+        "background": "transparent",
+        "textColor": "#FFFFFF",
+        "borderColor": null,
+        "borderRadius": "0px",
+        "borderRadiusCorners": {
+          "topLeft": "0px",
+          "topRight": "0px",
+          "bottomRight": "0px",
+          "bottomLeft": "0px"
+        },
+        "shadow": "none"
+      },
+      "buttonPrimary": {
+        "background": "#E80037",
+        "textColor": "#FFFFFF",
+        "borderRadius": "12.5992px",
+        "borderRadiusCorners": {
+          "topLeft": "12.5992px",
+          "topRight": "12.5992px",
+          "bottomRight": "12.5992px",
+          "bottomLeft": "12.5992px"
+        },
+        "shadow": "none"
+      },
+      "buttonSecondary": {
+        "background": "#FFFFFF",
+        "textColor": "#000000",
+        "borderRadius": "12.5992px",
+        "borderRadiusCorners": {
+          "topLeft": "12.5992px",
+          "topRight": "12.5992px",
+          "bottomRight": "12.5992px",
+          "bottomLeft": "12.5992px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/logo/logo-footer.svg",
+      "favicon": "https://www.softswiss.com/wp-content/uploads/2026/06/cropped-fav_512-512-1-32x32.webp",
+      "ogImage": "https://www.softswiss.com/wp-content/uploads/2026/06/preview_image_2026.webp",
+      "logoHref": "https://www.softswiss.com/",
+      "logoAlt": "SOFTSWISS"
+    },
+    "__llm_logo_reasoning": {
+      "selectedIndex": 0,
+      "reasoning": "Selected #0 because it is visible, located in the header, links to the homepage, and matches the brand name 'SOFTSWISS'.",
+      "confidence": 0.95,
+      "source": "llm"
+    },
+    "__llm_button_reasoning": {
+      "primary": {
+        "index": 1,
+        "text": "Contact Us",
+        "reasoning": "Button #2 ('Contact Us') uses the vibrant brand color #E80037, making it the most prominent and likely primary CTA."
+      },
+      "secondary": {
+        "index": 12,
+        "text": "Learn More",
+        "reasoning": "Button #0 ('Learn More') has a different background color (#FFFFFF) and serves as a secondary action, complementing the primary CTA."
+      },
+      "confidence": 0.95
+    },
+    "personality": {
+      "tone": "professional",
+      "energy": "medium",
+      "targetAudience": "B2B iGaming providers"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.95,
+      "colors": 0.9,
+      "overall": 0.925
+    },
+    "__llm_metadata": {
+      "logoSelection": {
+        "llmCalled": true,
+        "llmSucceeded": true,
+        "finalSource": "llm",
+        "rawLogoSelection": {
+          "selectedLogoIndex": 0,
+          "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, links to the homepage, and matches the brand name 'SOFTSWISS'.",
+          "confidence": 0.95
+        }
+      },
+      "buttonClassification": {
+        "llmCalled": true,
+        "llmSucceeded": true
+      }
+    },
+    "brandName": "SOFTSWISS",
+    "logo": "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/logo/logo-footer.svg"
+  },
+  "metadata": {
+    "generator": "WPML ver:4.9.5 stt:1,66,45,2;",
+    "og:image": "https://www.softswiss.com/wp-content/uploads/2026/06/preview_image_2026.webp",
+    "twitter:card": "summary_large_image",
+    "title": "Online Casino Software – B2B iGaming Provider | SOFTSWISS",
+    "language": "en",
+    "ogLocale": "en_US",
+    "viewport": "width=device-width, initial-scale=1",
+    "description": "SOFTSWISS is an iGaming technology provider offering a full ecosystem of online casino and sportsbook software solutions and services.",
+    "msapplication-TileImage": "https://www.softswiss.com/wp-content/uploads/2026/06/cropped-fav_512-512-1-270x270.webp",
+    "fb:app_id": "966242223397117",
+    "ogDescription": "SOFTSWISS is an iGaming technology provider offering a full ecosystem of online casino and sportsbook software solutions and services.",
+    "ogImage": "https://www.softswiss.com/wp-content/uploads/2026/06/preview_image_2026.webp",
+    "og:image:height": "630",
+    "ogUrl": "https://www.softswiss.com/",
+    "og:image:type": "image/webp",
+    "og:site_name": "SOFTSWISS",
+    "article:modified_time": "2026-09-07T10:55:18+00:00",
+    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "og:description": "SOFTSWISS is an iGaming technology provider offering a full ecosystem of online casino and sportsbook software solutions and services.",
+    "og:url": "https://www.softswiss.com/",
+    "ogSiteName": "SOFTSWISS",
+    "facebook-domain-verification": "xkgw9lzc38bee1cnpmv9e96q2tzrok",
+    "og:locale": "en_US",
+    "og:type": "website",
+    "og:title": "Online Casino Software – B2B iGaming Provider | SOFTSWISS",
+    "ogTitle": "Online Casino Software – B2B iGaming Provider | SOFTSWISS",
+    "google-site-verification": "ukzk3noKwyp_BCQ88xR_6pim6rYug8izdPA09623Iac",
+    "modifiedTime": "2026-09-07T10:55:18+00:00",
+    "og:image:width": "1200",
+    "favicon": "https://www.softswiss.com/wp-content/uploads/2026/06/cropped-fav_512-512-1-32x32.webp",
+    "scrapeId": "01a08853-2c82-7040-b199-f0ebe9490bc7",
+    "sourceURL": "https://www.softswiss.com/",
+    "url": "https://www.softswiss.com/",
+    "statusCode": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "780826c0-cf73-403d-9e35-36485f6649e4",
+    "creditsUsed": 1,
+    "concurrencyLimited": false
+  },
+  "images": [
+    "https://www.softswiss.com/wp-content/uploads/2026/08/No-textlogo-1200%D1%85800-1024x683.webp",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/background/hero/hero-homepage-bg.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/1200x800-no-text-20-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/Sportsbook.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersn1-bet_home.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersreceba_sb.svg",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/logo/logo-footer.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancegaming-labs-certified.svg",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/youtube_24-24px_svg.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/productscp.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancespa-brazil.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/iuninterrupted-growth.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancenational-lottery-regulatory-commission.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81omplianceonjn-romania.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partnergcore.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/Online-Tickets_Last-Call_1200%D1%85800-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/iexpert-led-service.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnerstonybet_home.svg",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/twitter_24-24px_svg.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partnercloudflare.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/08/Online-Tickets_Final-Media-Accreditation_1200%D1%85800-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2026/08/product-partner-card-affilka.avif",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/background/hero/hero-homepage-bg-mobile.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/awardSiGMA-Asia-1.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/08/1200x800-no-text-3-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancerepublica-del-peru.avif",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/background/cta/cta-bg-tablet-mobile.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/awardSiGMA-Africa.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/1200x800-no-text-21-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2024/04/Licensing.avif",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/icon-instagram.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/productssb.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partneraws.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersjabulaBets_ga.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/awardSiGMA-South-America-1-1.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/sb-3.svg",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/frames/homepage-hero/01.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/lottu.bet_.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancepci-dsssertification.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersmzanzibet_sb.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersstake_home-1.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/iregulatory-integrity.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/logo_betibet_.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/productsga-1.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/solutioncrypto-cp.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancemga.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/08/1200x800-no-text-18-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancewestern-cape-gambling-racing-board.avif",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/medium_24-24px_svg.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81omplianceiso-iec-27001-2022.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/09/1200x800-no-text-19-1024x683.webp",
+    "https://www.softswiss.com/wp-content/uploads/2023/05/General-white.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partnerfastly.svg",
+    "https://www.softswiss.com/wp-content/themes/softswiss2022/assets/images/background/features/about-bg-mobile.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/solutionsportsbook-integration.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/solutionturnkey-sb.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancehellenic-gaming-commision.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancega-spain.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partneroracle.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/solutionturnkey-cp.avif",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/linkedin_24-24px_svg.svg",
+    "https://www.softswiss.com/wp-content/uploads/2024/07/facebook_24-24px_svg.svg",
+    "https://www.softswiss.com/wp-content/uploads/2024/06/Casino-platform.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/partnersbet7k_%D1%81p-1.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/awardSiGMA-Europe-Awards-1.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/tech-partnerdatadog.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/%D1%81ompliancegambling-regulatory-authority-irelandGRAI.svg",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/productspm.avif",
+    "https://www.softswiss.com/wp-content/uploads/2026/06/idedicated-expertise.svg"
+  ]
+}

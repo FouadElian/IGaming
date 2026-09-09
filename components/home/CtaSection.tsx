@@ -1,63 +1,31 @@
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { HexField } from "@/components/ui/HexField";
-
-const awards = ["EGR B2B 2025", "SBC Awards", "SiGMA Europe", "ICE London"];
+import { BrandSweep } from "@/components/ui/BrandSweep";
 
 export function CtaSection() {
   return (
-    <section className="relative isolate overflow-hidden py-24 sm:py-32">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(50% 70% at 50% 50%, rgba(168,92,247,0.28), transparent 70%)",
-        }}
-      />
-      <HexField className="opacity-50" density="low" />
-      <div className="absolute inset-0 bg-noise opacity-[0.05]" />
+    <Section tone="light" pad="none" className="isolate overflow-hidden">
+      <BrandSweep variant="panel" />
 
-      <Container className="relative">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-            Talk to our team
-          </p>
-          <h2 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            Build the platform your roadmap deserves
+      <Container className="relative py-24 sm:py-32">
+        <Reveal className="max-w-xl">
+          <h2 className="display-lg text-balance text-foreground">
+            Get in Touch
           </h2>
-          <p className="mt-6 text-pretty text-lg text-muted-strong">
-            A 30-minute scoping call is enough to walk away with a launch
-            timeline, integration map, and pricing for your jurisdictions.
+          <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted">
+            Let&rsquo;s advance your iGaming business together. Reach out to
+            shape a compliance-first technology strategy.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton href="/demo">
-              Request a demo
-              <ArrowRight className="size-4" />
-            </MagneticButton>
-            <MagneticButton href="/contact" variant="outline">
-              Talk to sales
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <MagneticButton href="/contact">Contact Us</MagneticButton>
+            <MagneticButton href="/demo" variant="outline">
+              Request a Demo
             </MagneticButton>
           </div>
         </Reveal>
-
-        <Reveal delay={0.15} className="mt-20">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-            Recognized by
-          </p>
-          <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-10 gap-y-4 text-base font-semibold tracking-tight text-foreground/80">
-            {awards.map((a) => (
-              <li
-                key={a}
-                className="rounded-full border border-border bg-surface/40 px-5 py-2"
-              >
-                {a}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }

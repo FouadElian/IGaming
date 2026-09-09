@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import {
   contactEmail,
   footerMenuLinks,
@@ -56,29 +57,24 @@ export function Footer() {
   const email = contactEmail();
 
   return (
-    <footer className="mt-auto border-t border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer data-tone="dark" className="mt-auto bg-background text-foreground">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col gap-8">
-            <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
-              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-deep text-sm font-bold text-white">
-                {SITE_NAME.slice(0, 1)}
-              </span>
-              {SITE_NAME}
+            <Link href="/" className="flex items-center" aria-label={SITE_NAME}>
+              <Logo />
             </Link>
 
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-muted">
-                Follow us
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-3">
+              <p className="text-[0.8125rem] text-muted">Follow us</p>
+              <ul className="mt-3 grid grid-cols-4 gap-2">
                 {socialLinks.map((s) => {
                   const Icon = iconMap[s.icon];
                   return (
                     <li key={s.label}>
                       <a
                         href={s.href}
-                        className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/60 text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                        className="inline-flex h-11 w-full items-center justify-center rounded-card border border-border text-foreground transition-colors hover:border-border-strong"
                         aria-label={s.label}
                       >
                         <Icon className="size-5" />
@@ -90,12 +86,10 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-muted">
-                Contact us
-              </p>
+              <p className="text-[0.8125rem] text-muted">Contact us</p>
               <a
                 href={`mailto:${email}`}
-                className="mt-2 inline-block text-foreground underline-offset-4 hover:underline"
+                className="display mt-2 inline-block text-xl text-foreground transition-colors hover:text-accent"
               >
                 {email}
               </a>
@@ -103,13 +97,13 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-foreground">Products</p>
+            <p className="display text-xl text-foreground">Products</p>
             <ul className="mt-4 flex flex-col gap-2">
               {products.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={productHref(p.slug)}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
+                    className="text-[0.8125rem] text-muted transition-colors hover:text-foreground"
                   >
                     {p.label}
                   </Link>
@@ -119,13 +113,13 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-foreground">Solutions</p>
+            <p className="display text-xl text-foreground">Solutions</p>
             <ul className="mt-4 flex flex-col gap-2">
               {solutions.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={solutionHref(s.slug)}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
+                    className="text-[0.8125rem] text-muted transition-colors hover:text-foreground"
                   >
                     {s.label}
                   </Link>
@@ -135,13 +129,13 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-foreground">Menu</p>
+            <p className="display text-xl text-foreground">Menu</p>
             <ul className="mt-4 flex flex-col gap-2">
               {footerMenuLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
+                    className="text-[0.8125rem] text-muted transition-colors hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -151,13 +145,13 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-foreground">Info</p>
+            <p className="display text-xl text-foreground">Info</p>
             <ul className="mt-4 flex flex-col gap-2">
               {legalLinks.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={legalHref(item.slug)}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
+                    className="text-[0.8125rem] text-muted transition-colors hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -167,7 +161,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-8 text-center text-sm text-muted sm:text-left">
+        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-8 text-left text-xs leading-relaxed text-muted">
           <p>
             This website is owned and operated by{" "}
             <span className="text-foreground">{SITE_NAME}</span>.

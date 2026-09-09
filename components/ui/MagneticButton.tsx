@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 type MagneticButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "ghost" | "outline";
+  variant?: "primary" | "secondary" | "ghost" | "outline";
   className?: string;
   external?: boolean;
 };
@@ -32,8 +32,8 @@ export function MagneticButton({
     const rect = el.getBoundingClientRect();
     const px = e.clientX - rect.left - rect.width / 2;
     const py = e.clientY - rect.top - rect.height / 2;
-    mx.set(px * 0.18);
-    my.set(py * 0.28);
+    mx.set(px * 0.12);
+    my.set(py * 0.18);
   };
 
   const handleLeave = () => {
@@ -41,14 +41,17 @@ export function MagneticButton({
     my.set(0);
   };
 
+  // 12px radius rectangles, 13px/500, no shadow — see DESIGN.md components.
   const base =
-    "relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-shadow will-change-transform";
+    "relative inline-flex items-center justify-center gap-2 rounded-card px-5 py-2.5 text-[0.8125rem] font-medium transition-colors will-change-transform";
   const styles =
     variant === "primary"
-      ? "bg-accent text-white shadow-[0_10px_40px_-10px_var(--accent-glow)] hover:shadow-[0_18px_60px_-10px_var(--accent-glow)]"
-      : variant === "outline"
-        ? "border border-border-strong text-foreground hover:border-accent/60 hover:bg-foreground/5"
-        : "text-foreground/85 hover:text-foreground";
+      ? "bg-accent text-white hover:bg-accent-hover"
+      : variant === "secondary"
+        ? "bg-white text-black hover:bg-white/85"
+        : variant === "outline"
+          ? "border border-border-strong text-foreground hover:border-foreground/45"
+          : "text-foreground/80 hover:text-foreground";
 
   const inner = (
     <motion.span

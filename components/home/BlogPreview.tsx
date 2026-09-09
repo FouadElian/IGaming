@@ -1,104 +1,87 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Section } from "@/components/ui/Section";
 import { RevealItem, RevealStagger } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 
 const posts = [
   {
     tag: "Regulation",
     title: "What the 2026 Brazilian iGaming framework changes for operators",
-    excerpt:
-      "A practical breakdown of licensing, taxation and content gating for operators entering Brazil this year.",
-    minutes: 6,
+    date: "Sep 9, 2026",
+    author: "I. Radchenko",
   },
   {
     tag: "Product",
     title: "Crash games, plinko, and the new shape of casino retention",
-    excerpt:
-      "How instant-win mechanics are pulling session lengths and reshaping content portfolios in 2026.",
-    minutes: 8,
+    date: "Sep 4, 2026",
+    author: "P. Mikhalenia",
   },
   {
     tag: "Engineering",
     title: "Designing a wallet for 1 million concurrent bets per minute",
-    excerpt:
-      "Inside the architecture decisions behind the platform&rsquo;s settlement engine and event store.",
-    minutes: 11,
+    date: "Sep 3, 2026",
+    author: "I. Radchenko",
   },
   {
     tag: "Compliance",
     title: "AML in iGaming: shifting from rule-based to risk-based",
-    excerpt:
-      "Why the next wave of regulators expect dynamic, behavior-driven KYC and how to get there.",
-    minutes: 7,
+    date: "Sep 2, 2026",
+    author: "L. Andersen",
   },
 ];
 
 export function BlogPreview() {
   return (
-    <section className="relative border-b border-border/60 py-24 sm:py-32">
+    <Section tone="dark">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionHeading
-            eyebrow="Insights"
-            title="Field notes from the iGaming frontier"
-            className="max-w-2xl"
-          />
-          <Link
-            href="/company/blog"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-          >
-            All articles
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
+        <Reveal>
+          <h2 className="display-lg text-foreground">News</h2>
+        </Reveal>
 
         <RevealStagger
           as="ul"
           stagger={0.06}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {posts.map((p) => (
+          {posts.map((p, i) => (
             <RevealItem as="li" key={p.title}>
-              <Link
-                href="/company/blog"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface/55 transition-colors hover:border-accent/40"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
+              <Link href="/company/blog" className="group flex h-full flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-card">
+                  {/* Placeholder art — the source uses photography here.
+                      Offset per card so the row does not read as one image. */}
                   <div
-                    className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, rgba(168,92,247,0.45), rgba(34,211,238,0.25) 60%, rgba(88,28,135,0.6))",
-                    }}
+                    className="absolute -inset-[30%] bg-brand-sweep transition-transform duration-700 group-hover:scale-105"
+                    style={{ transform: `rotate(${i * 47}deg) scale(1.15)` }}
                   />
-                  <div className="absolute inset-0 bg-noise opacity-20" />
-                  <div className="absolute left-4 top-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur">
-                      {p.tag}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="absolute right-4 top-4 size-5 -translate-x-1 translate-y-1 text-white opacity-0 transition-all group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-black/25" />
+                  <span className="absolute left-4 top-4 rounded-card bg-black/70 px-2.5 py-1 text-xs text-white">
+                    {p.tag}
+                  </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">
-                    {p.title}
-                  </h3>
-                  <p
-                    className="mt-3 text-sm leading-relaxed text-muted"
-                    dangerouslySetInnerHTML={{ __html: p.excerpt }}
-                  />
-                  <p className="mt-auto pt-6 text-xs font-medium uppercase tracking-widest text-muted">
-                    {p.minutes} min read
-                  </p>
-                </div>
+                <h3 className="mt-5 text-[1.0625rem] leading-snug text-foreground transition-colors group-hover:text-accent">
+                  {p.title}
+                </h3>
+                <p className="mt-auto pt-4 text-xs text-muted">
+                  {p.date} &nbsp;&nbsp; {p.author}
+                </p>
               </Link>
             </RevealItem>
           ))}
         </RevealStagger>
+
+        <Reveal delay={0.1} className="mt-12">
+          <Link
+            href="/company/blog"
+            className="inline-flex items-center gap-2 rounded-card border border-border-strong px-5 py-2.5 text-[0.8125rem] font-medium text-foreground transition-colors hover:border-foreground/45"
+          >
+            All News
+            <ArrowRight className="size-4" />
+          </Link>
+        </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }

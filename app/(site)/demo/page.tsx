@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
-import { Aurora } from "@/components/ui/Aurora";
+import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { HexField } from "@/components/ui/HexField";
+import { Section } from "@/components/ui/Section";
+import { BrandSweep } from "@/components/ui/BrandSweep";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -20,25 +20,28 @@ const perks = [
 
 export default function DemoPage() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <Aurora />
-      <HexField className="opacity-40" density="low" />
-      <Container className="relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.05fr_1fr] lg:items-start">
+    <Section tone="dark" pad="none" className="isolate overflow-hidden">
+      <BrandSweep />
+      <Container className="relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1fr] lg:items-start">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+          <p className="mb-5 flex items-center gap-2.5 text-sm text-muted">
+            <span className="inline-block h-px w-6 bg-accent" />
             Demo
           </p>
-          <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="display-lg text-balance text-foreground">
             See the platform end-to-end
           </h1>
-          <p className="mt-6 max-w-xl text-pretty text-lg text-muted-strong">
+          <p className="mt-7 max-w-md text-pretty text-base leading-relaxed text-muted">
             Tell us about your operation. We&rsquo;ll come prepared with the
             scenarios, integrations and economics that match your roadmap.
           </p>
-          <ul className="mt-10 space-y-3">
+          <ul className="mt-10 space-y-4">
             {perks.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-foreground/90">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" />
+              <li
+                key={p}
+                className="flex items-start gap-3 text-[0.9375rem] text-foreground"
+              >
+                <Check className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
                 <span>{p}</span>
               </li>
             ))}
@@ -49,21 +52,14 @@ export default function DemoPage() {
           <DemoForm />
         </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }
 
 function DemoForm() {
   return (
-    <form className="relative overflow-hidden rounded-3xl border border-border bg-surface/60 p-7 shadow-[0_50px_120px_-40px_rgba(168,92,247,0.45)] sm:p-9">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgba(168,92,247,0.6), transparent)",
-        }}
-      />
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form className="rounded-card border border-border bg-black/70 p-7 backdrop-blur-sm sm:p-9">
+      <div className="grid gap-7 sm:grid-cols-2">
         <Field label="Full name" name="name" placeholder="Alex Morales" />
         <Field
           label="Work email"
@@ -80,25 +76,22 @@ function DemoForm() {
           className="sm:col-span-2"
         />
         <div className="sm:col-span-2">
-          <label
-            className="mb-2 block text-xs font-semibold uppercase tracking-widest text-muted"
-            htmlFor="message"
-          >
+          <label className="mb-2 block text-[0.8125rem] text-muted" htmlFor="message">
             What are you exploring?
           </label>
           <textarea
             id="message"
             name="message"
-            rows={4}
+            rows={3}
             placeholder="Markets, products, target launch date..."
-            className="w-full rounded-xl border border-border-strong bg-background/70 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus:border-accent/60 focus:ring-2 focus:ring-accent/30"
+            className="w-full border-0 border-b border-border-strong bg-transparent px-0 py-2.5 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_18px_60px_-15px_var(--accent-glow)] transition-colors hover:bg-accent-hover sm:w-auto"
+        className="mt-9 inline-flex w-full items-center justify-center rounded-card bg-accent px-5 py-3 text-[0.8125rem] font-medium text-white transition-colors hover:bg-accent-hover sm:w-auto"
       >
         Book my demo
       </button>
@@ -110,6 +103,7 @@ function DemoForm() {
   );
 }
 
+// Inputs are a bare bottom-rule with no box — see DESIGN.md spacing/layout.
 function Field({
   label,
   name,
@@ -125,10 +119,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label
-        className="mb-2 block text-xs font-semibold uppercase tracking-widest text-muted"
-        htmlFor={name}
-      >
+      <label className="mb-2 block text-[0.8125rem] text-muted" htmlFor={name}>
         {label}
       </label>
       <input
@@ -136,7 +127,7 @@ function Field({
         name={name}
         type={type}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-border-strong bg-background/70 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus:border-accent/60 focus:ring-2 focus:ring-accent/30"
+        className="w-full border-0 border-b border-border-strong bg-transparent px-0 py-2.5 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
       />
     </div>
   );

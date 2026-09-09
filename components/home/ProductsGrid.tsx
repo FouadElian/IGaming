@@ -1,98 +1,186 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Section, PlusMark } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealItem, RevealStagger } from "@/components/ui/Reveal";
+import { AwardBadge } from "@/components/ui/AwardBadge";
+import { ProductGlyph, type GlyphShape } from "@/components/ui/ProductGlyph";
 import { productHref, products } from "@/lib/navigation";
 
-const blurbs: Record<string, string> = {
-  "online-casino":
-    "Turnkey casino platform with thousands of certified slots, live, and table games out of the box.",
-  sportsbook:
-    "Pre-match and in-play odds, risk management, and trader tools across 60+ sports.",
-  "crypto-casino":
-    "Native crypto wallets, on-chain payouts, and provably-fair game integrations.",
-  "affiliate-system":
-    "End-to-end affiliate tracking, payouts, and partner reporting under your brand.",
-  "agent-system":
-    "Multi-tier agent hierarchies, balances, and commissions for retail and emerging markets.",
-  "game-aggregator":
-    "One contract, one integration — twelve thousand games, hundreds of studios.",
-  "telegram-casino":
-    "Spin up a fully featured casino inside Telegram in days, not quarters.",
-  "sweepstakes-casino":
-    "Compliant sweepstakes model with dual-currency mechanics and US-ready operations.",
+type ProductArt = {
+  shape: GlyphShape;
+  blurb: string;
+  bullets: string[];
+};
+
+// Blurb is the resting state; bullets replace it on hover — the two-state card
+// the source shows (see DESIGN.md → Components → Card (dark)).
+const art: Record<string, ProductArt> = {
+  "online-casino": {
+    shape: "disc",
+    blurb:
+      "Powers 300+ highly concurrent global brands, lifting ARPU by 32% through gamification.",
+    bullets: [
+      "300+ concurrent global brands",
+      "Bonus engine, missions, tournaments",
+      "Gamification: +32% ARPU",
+    ],
+  },
+  sportsbook: {
+    shape: "sphere",
+    blurb:
+      "Delivers pre-match and in-play odds across 60+ sports with trader tooling and risk controls.",
+    bullets: [
+      "60+ sports, pre-match and in-play",
+      "Trader console and risk engine",
+      "Average 71% annual GGR growth",
+    ],
+  },
+  "crypto-casino": {
+    shape: "coin",
+    blurb:
+      "Settles native crypto wallets and on-chain payouts across 40+ tokens, provably fair.",
+    bullets: [
+      "40+ tokens, native wallets",
+      "On-chain payouts and settlement",
+      "Provably-fair game integrations",
+    ],
+  },
+  "affiliate-system": {
+    shape: "orb",
+    blurb:
+      "Connects an affiliate network of 400k+ accounts — no upfront fees required.",
+    bullets: [
+      "400k+ affiliate accounts",
+      "Tracking, payouts, partner reporting",
+      "White-labelled under your brand",
+    ],
+  },
+  "agent-system": {
+    shape: "cube",
+    blurb:
+      "Runs multi-tier agent hierarchies, balances and commissions for retail-first markets.",
+    bullets: [
+      "Unlimited agent tiers",
+      "Balances, credit lines, commissions",
+      "Built for retail and emerging markets",
+    ],
+  },
+  "game-aggregator": {
+    shape: "prism",
+    blurb:
+      "Unlocks 12,000+ casino games via a single API integration and drives 169% avg GGR growth.",
+    bullets: [
+      "300+ game providers",
+      "RNG, live dealer, casual games, and more",
+      "Tournament tool: +22% of daily bets",
+    ],
+  },
+  "telegram-casino": {
+    shape: "cube",
+    blurb:
+      "Launches a fully featured casino inside Telegram in days, sharing one wallet and one identity.",
+    bullets: [
+      "Live in days, not quarters",
+      "One wallet across web and Telegram",
+      "Native mini-app payments",
+    ],
+  },
+  "sweepstakes-casino": {
+    shape: "coin",
+    blurb:
+      "Operates a compliant dual-currency sweepstakes model, US-ready from day one.",
+    bullets: [
+      "Dual-currency sweepstakes mechanics",
+      "US-ready compliance workflows",
+      "Prize redemption and tax reporting",
+    ],
+  },
 };
 
 export function ProductsGrid() {
   return (
-    <section className="relative border-b border-border/60 bg-background-soft/60 py-24 sm:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" />
-      <Container className="relative">
+    <Section tone="dark">
+      <Container>
         <SectionHeading
-          eyebrow="Products"
-          title="Everything you ship to players, on one stack"
-          description="Each product is independently deployable, sharing one player wallet, one identity, and one analytics layer."
+          title="Our Products"
+          description="Multi-vertical products tailored for high-load operations that can run independently or as one modular ecosystem."
         />
 
         <RevealStagger
           as="ul"
           stagger={0.05}
-          className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-14 grid gap-5 sm:grid-cols-2"
         >
-          {products.map((p, i) => {
-            const featured = i === 0;
-            return (
-              <RevealItem
-                as="li"
-                key={p.slug}
-                className={featured ? "sm:col-span-2 lg:col-span-2" : ""}
-              >
-                <Link
-                  href={productHref(p.slug)}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface/55 p-7 transition-all duration-500 hover:border-accent/50 hover:shadow-[0_30px_80px_-30px_rgba(168,92,247,0.55)]"
-                >
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    style={{
-                      background:
-                        "radial-gradient(80% 60% at 100% 0%, rgba(34,211,238,0.18), transparent 60%)",
-                    }}
-                  />
-                  <div className="relative flex h-full flex-col">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                        0{i + 1}
-                      </span>
-                      <span className="inline-flex size-9 items-center justify-center rounded-full border border-border-strong bg-background/80 text-foreground transition-all group-hover:-rotate-12 group-hover:border-accent/60 group-hover:text-accent">
-                        <ArrowUpRight className="size-4" />
-                      </span>
-                    </div>
-                    <h3
-                      className={`mt-10 font-semibold tracking-tight text-foreground ${
-                        featured
-                          ? "text-3xl sm:text-4xl"
-                          : "text-xl sm:text-2xl"
-                      }`}
-                    >
-                      {p.label}
-                    </h3>
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                      {blurbs[p.slug]}
-                    </p>
-                    <div className="mt-auto pt-10">
-                      <span className="inline-flex items-center gap-2 text-sm font-medium text-accent opacity-90 transition-opacity group-hover:opacity-100">
-                        Learn more
-                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </RevealItem>
-            );
-          })}
+          {products.map((p) => (
+            <RevealItem as="li" key={p.slug}>
+              <ProductCard
+                slug={p.slug}
+                label={p.label}
+                {...art[p.slug]}
+              />
+            </RevealItem>
+          ))}
         </RevealStagger>
       </Container>
-    </section>
+    </Section>
+  );
+}
+
+function ProductCard({
+  slug,
+  label,
+  shape,
+  blurb,
+  bullets,
+}: ProductArt & { slug: string; label: string }) {
+  return (
+    <Link
+      href={productHref(slug)}
+      className="group relative flex h-full min-h-[27rem] flex-col overflow-hidden rounded-card border border-border bg-surface p-7 transition-colors duration-500 hover:border-transparent"
+    >
+      {/* Lit fill — the state the source shows on the hovered card. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-card-lit opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
+
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-14 mx-auto aspect-square w-[62%] max-w-[17rem] transition-transform duration-700 group-hover:scale-105"
+      >
+        <ProductGlyph shape={shape} uid={slug} />
+      </span>
+
+      <div className="relative flex items-start justify-between gap-4">
+        <h3 className="display-md max-w-[11ch] text-foreground">{label}</h3>
+        <AwardBadge className="shrink-0 text-foreground/45 transition-colors duration-500 group-hover:text-white/70" />
+      </div>
+
+      {/* Resting state: `+` bottom-left, description bottom-right. */}
+      <div className="relative mt-auto flex items-end justify-between gap-6 pt-12 transition-opacity duration-300 group-hover:pointer-events-none group-hover:opacity-0">
+        <PlusMark />
+        <p className="max-w-[19rem] text-right text-sm leading-relaxed text-muted">
+          {blurb}
+        </p>
+      </div>
+
+      {/* Hover state: bullets bottom-left, Learn More bottom-right. */}
+      <div className="pointer-events-none absolute inset-x-7 bottom-7 flex items-end justify-between gap-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+        <ul className="space-y-1.5 text-sm leading-relaxed text-white/90">
+          {bullets.map((b) => (
+            <li key={b} className="flex gap-2">
+              <span aria-hidden className="text-white/50">
+                &bull;
+              </span>
+              {b}
+            </li>
+          ))}
+        </ul>
+        <span className="shrink-0 rounded-card bg-white px-5 py-2.5 text-[0.8125rem] font-medium text-black">
+          Learn More
+        </span>
+      </div>
+    </Link>
   );
 }

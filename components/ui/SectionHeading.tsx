@@ -2,10 +2,15 @@ import { cn } from "@/lib/cn";
 import { Reveal } from "./Reveal";
 
 type SectionHeadingProps = {
+  /** Small label rendered above the title. Sentence case — never uppercase. */
   eyebrow?: string;
   title: string;
   description?: string;
-  align?: "left" | "center";
+  /**
+   * `split` is the house pattern: an oversized left heading with a short
+   * paragraph in a narrow right column. `stack` keeps them in one column.
+   */
+  layout?: "split" | "stack";
   className?: string;
   titleClassName?: string;
 };
@@ -14,37 +19,48 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "left",
+  layout = "split",
   className,
   titleClassName,
 }: SectionHeadingProps) {
-  return (
-    <Reveal
-      className={cn(
-        "max-w-3xl",
-        align === "center" && "mx-auto text-center",
-        className,
-      )}
-    >
+  const heading = (
+    <>
       {eyebrow ? (
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-          <span className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent-glow)]" />
+        <p className="mb-5 flex items-center gap-2.5 text-sm text-muted">
+          <span className="inline-block h-px w-6 bg-accent" />
           {eyebrow}
         </p>
       ) : null}
-      <h2
-        className={cn(
-          "mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl",
-          titleClassName,
-        )}
-      >
+      <h2 className={cn("display-lg text-balance text-foreground", titleClassName)}>
         {title}
       </h2>
-      {description ? (
-        <p className="mt-5 text-balance text-base text-muted sm:text-lg">
-          {description}
-        </p>
-      ) : null}
+    </>
+  );
+
+  if (layout === "stack" || !description) {
+    return (
+      <Reveal className={cn("max-w-3xl", className)}>
+        {heading}
+        {description ? (
+          <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted">
+            {description}
+          </p>
+        ) : null}
+      </Reveal>
+    );
+  }
+
+  return (
+    <Reveal
+      className={cn(
+        "grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-16",
+        className,
+      )}
+    >
+      <div>{heading}</div>
+      <p className="max-w-md text-pretty text-base leading-relaxed text-muted lg:pt-2">
+        {description}
+      </p>
     </Reveal>
   );
 }

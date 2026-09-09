@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Testimonial = {
@@ -67,19 +68,19 @@ export function Testimonials() {
   const current = testimonials[index];
 
   return (
-    <section className="relative border-b border-border/60 bg-background-soft/50 py-24 sm:py-32">
+    <Section tone="dark">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <SectionHeading
-            eyebrow="Customer stories"
-            title="Operators choose us, then they tell their peers"
+            layout="stack"
+            title="What operators say"
             description="Built and refined alongside the operators that run on us — every quarter."
             className="max-w-md"
           />
 
           <div className="relative">
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface/60 p-8 sm:p-12">
-              <Quote className="absolute right-8 top-8 size-12 text-accent/20" />
+            <div className="relative overflow-hidden rounded-card border border-border bg-surface p-8 sm:p-12">
+              <Quote className="absolute right-8 top-8 size-10 text-accent/30" strokeWidth={1.25} />
               <div className="relative min-h-[12rem]">
                 <AnimatePresence custom={direction} mode="wait">
                   <motion.blockquote
@@ -89,7 +90,7 @@ export function Testimonials() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.45, ease: easing }}
-                    className="text-pretty text-xl leading-relaxed text-foreground sm:text-2xl"
+                    className="display text-pretty text-2xl text-foreground sm:text-[1.75rem]"
                     dangerouslySetInnerHTML={{
                       __html: `&ldquo;${current.quote}&rdquo;`,
                     }}
@@ -106,7 +107,7 @@ export function Testimonials() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: easing }}
                   >
-                    <p className="text-base font-semibold text-foreground">
+                    <p className="text-[0.9375rem] font-medium text-foreground">
                       {current.author}
                     </p>
                     <p className="mt-1 text-sm text-muted">
@@ -121,7 +122,7 @@ export function Testimonials() {
                     type="button"
                     onClick={prev}
                     aria-label="Previous testimonial"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong bg-background/70 text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-foreground/50"
                   >
                     <ChevronLeft className="size-5" />
                   </button>
@@ -129,7 +130,7 @@ export function Testimonials() {
                     type="button"
                     onClick={next}
                     aria-label="Next testimonial"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong bg-background/70 text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-foreground/50"
                   >
                     <ChevronRight className="size-5" />
                   </button>
@@ -150,7 +151,7 @@ export function Testimonials() {
                   className={`h-1.5 rounded-full transition-all ${
                     i === index
                       ? "w-8 bg-accent"
-                      : "w-3 bg-border-strong hover:bg-muted"
+                      : "w-3 bg-border-strong hover:bg-foreground/40"
                   }`}
                 />
               ))}
@@ -158,6 +159,6 @@ export function Testimonials() {
           </div>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

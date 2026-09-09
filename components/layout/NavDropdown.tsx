@@ -49,7 +49,7 @@ export function NavDropdown({
     >
       <button
         type="button"
-        className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/90 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="flex items-center gap-1 rounded-card px-3 py-2 text-[0.8125rem] text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls={`${id}-panel`}
@@ -72,7 +72,7 @@ export function NavDropdown({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute top-full z-50 mt-2 min-w-[220px] rounded-xl border border-border bg-surface/95 p-2 shadow-xl shadow-black/40 backdrop-blur-md ${align === "right" ? "right-0" : "left-0"}`}
+            className={`absolute top-full z-50 mt-2 min-w-[240px] rounded-card border border-border bg-black/95 p-2 backdrop-blur-md ${align === "right" ? "right-0" : "left-0"}`}
             onMouseEnter={openNow}
             onMouseLeave={scheduleClose}
           >
@@ -82,7 +82,7 @@ export function NavDropdown({
                   <Link
                     href={item.href}
                     role="menuitem"
-                    className="block rounded-lg px-3 py-2 text-sm text-foreground/85 transition-colors hover:bg-foreground/8 hover:text-foreground"
+                    className="block rounded-card px-3 py-2 text-[0.8125rem] text-foreground/75 transition-colors hover:bg-white/6 hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -114,7 +114,7 @@ export function MobileAccordionSection({
       <button
         type="button"
         onClick={toggle}
-        className="flex w-full items-center justify-between py-3 text-left text-base font-medium text-foreground"
+        className="flex w-full items-center justify-between py-3 text-left text-base text-foreground"
       >
         {title}
         <ChevronDown

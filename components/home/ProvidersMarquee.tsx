@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Marquee } from "@/components/ui/Marquee";
 
@@ -7,7 +8,7 @@ const row1 = [
   "Evolution",
   "NetEnt",
   "Microgaming",
-  "Play&#39;n GO",
+  "Play’n GO",
   "Hacksaw",
   "Nolimit City",
   "Push Gaming",
@@ -34,37 +35,34 @@ const row2 = [
 
 function LogoChip({ name }: { name: string }) {
   return (
-    <div
-      className="flex h-16 min-w-[12rem] items-center justify-center rounded-2xl border border-border bg-surface/45 px-7 text-base font-semibold tracking-tight text-foreground/85 transition-colors hover:border-accent/40 hover:text-foreground"
-      dangerouslySetInnerHTML={{ __html: name }}
-    />
+    <div className="flex h-18 min-w-[11.5rem] items-center justify-center rounded-card border border-border bg-surface px-7 text-base text-foreground/80 transition-colors hover:border-border-strong hover:text-foreground">
+      {name}
+    </div>
   );
 }
 
 export function ProvidersMarquee() {
   return (
-    <section className="relative border-b border-border/60 py-24 sm:py-28">
+    <Section tone="dark">
       <Container>
         <SectionHeading
-          align="center"
-          eyebrow="Game providers"
-          title="One contract. The entire industry."
-          description="Pre-integrated studios across slots, live dealer, crash, table, instant-win and provably-fair."
+          title="800+ Partners & Clients"
+          description="Our clients get award-winning gaming products and exceptional service through our experienced teams."
         />
       </Container>
 
-      <div className="mt-14 flex flex-col gap-6">
-        <Marquee speed={48}>
+      <div className="mt-14 flex flex-col gap-5">
+        <Marquee speed={54}>
           {row1.map((n) => (
             <LogoChip key={n} name={n} />
           ))}
         </Marquee>
-        <Marquee speed={56} reverse>
+        <Marquee speed={62} reverse className="pl-24">
           {row2.map((n) => (
             <LogoChip key={n} name={n} />
           ))}
         </Marquee>
       </div>
-    </section>
+    </Section>
   );
 }
