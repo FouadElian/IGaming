@@ -1,0 +1,210 @@
+{
+  "branding": {
+    "colorScheme": "light",
+    "fonts": [
+      {
+        "family": "Roboto Condensed",
+        "role": "body"
+      },
+      {
+        "family": "Staatliches",
+        "role": "heading"
+      }
+    ],
+    "colors": {
+      "primary": "#4AAF6C",
+      "secondary": "#F4760F",
+      "accent": "#4AAF6C",
+      "background": "#FFFFFF",
+      "textPrimary": "#000000",
+      "link": "#0000EE"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "Roboto Condensed",
+        "heading": "Staatliches"
+      },
+      "fontStacks": {
+        "heading": [
+          "Staatliches",
+          "sans-serif"
+        ],
+        "body": [
+          "Roboto Condensed",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "Roboto Condensed",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "80px",
+        "h2": "24px",
+        "body": "18px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 4,
+      "borderRadius": "4px"
+    },
+    "components": {
+      "buttonPrimary": {
+        "background": "#000000",
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px",
+        "borderRadiusCorners": {
+          "topLeft": "4px",
+          "topRight": "4px",
+          "bottomRight": "4px",
+          "bottomLeft": "4px"
+        },
+        "shadow": "none"
+      },
+      "buttonSecondary": {
+        "background": "#FFFFFF",
+        "textColor": "#000000",
+        "borderRadius": "4px",
+        "borderRadiusCorners": {
+          "topLeft": "4px",
+          "topRight": "4px",
+          "bottomRight": "4px",
+          "bottomLeft": "4px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "data:image/svg+xml;utf8,%3Csvg%20id%3D%22Logo%22%20height%3D%2288px%22%20width%3D%22300px%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20250%22%20data-fc-idx%3D%220%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20id%3D%22HACKSAW%22%20class%3D%22cls-1%22%20d%3D%22M481.774%2C399.89q18.615%2C20.093%2C45.856%2C20.091%2C11.569%2C0%2C26.189-5.922l1.566-29.265L469.7%2C381.6A69.861%2C69.861%2C0%2C0%2C0%2C481.774%2C399.89ZM334.966%2C376.564l-9.695%2C40.561H370.6l3.577-20.723h29.554l3.26%2C20.723h45.33l-7.682-36.466ZM379.908%2C249.95L350.582%2C372.639l109.674%2C4.1L433.546%2C249.95H379.908Zm15.776%2C107.531%2C4.417-25.587%2C3.049-19.773c0.069-.353.212-1.376%2C0.422-3.067s0.56-4.721%2C1.052-9.094q0.418-3.277.788-6.025t0.579-4.971l1.367%2C15.438q0.526%2C4.754.842%2C7.876t0.525%2C4.917q2%2C16.074%2C2.209%2C18.4a18.215%2C18.215%2C0%2C0%2C0%2C.421%2C2.855l2.84%2C19.034H395.684ZM537.356%2C370.7a24.569%2C24.569%2C0%2C0%2C1-8.677-8.248%2C42.125%2C42.125%2C0%2C0%2C1-5.418-13.215%2C75.818%2C75.818%2C0%2C0%2C1-1.891-17.765q0-20.512%2C7.572-32.141%2C7.572-11.526%2C21.034-11.525%2C10.31%2C0%2C20.088%2C9.831V251.005a63.169%2C63.169%2C0%2C0%2C0-21.667-4.017q-32.712%2C0-52.269%2C23.261-19.565%2C23.368-19.562%2C61.959c0%2C17.777%2C2.948%2C32.9%2C8.753%2C45.462L571%2C380.87l0.957-17.893q-11.466%2C10.572-22.821%2C10.574A23.881%2C23.881%2C0%2C0%2C1%2C537.356%2C370.7Zm191.633-45.728a55.314%2C55.314%2C0%2C0%2C0%2C8.2%2C11%2C97.8%2C97.8%2C0%2C0%2C0%2C12.2%2C10.732l7.152%2C5.6q7.783%2C6.237%2C7.785%2C12.794a9.477%2C9.477%2C0%2C0%2C1-3.576%2C7.558%2C13.866%2C13.866%2C0%2C0%2C1-9.257%2C3.016q-15.041%2C0-27.976-17.765v28.661l77.966%2C2.911c4.5-8.317%2C6.8-17.9%2C6.8-28.823q0-14.166-6.1-24.741-5.992-10.572-19.878-20.62l-6.943-5.178q-8.939-6.45-8.936-13.008a8.729%2C8.729%2C0%2C0%2C1%2C3.362-6.872%2C11.906%2C11.906%2C0%2C0%2C1%2C8.311-2.959q6.624%2C0%2C13.462%2C4.81a46.565%2C46.565%2C0%2C0%2C1%2C12.2%2C13.166v-49.91q-15.881-8.347-31.552-8.351-17.568%2C0-29.974%2C10.574a44.894%2C44.894%2C0%2C0%2C0-7.994%2C8.513A60.58%2C60.58%2C0%2C0%2C0%2C722.889%2C300.6a53.167%2C53.167%2C0%2C0%2C0%2C1.472%2C12.686A46.5%2C46.5%2C0%2C0%2C0%2C728.989%2C324.968ZM204%2C417.125h43.858V373.313L204%2C371.675v45.45Zm80.4-46.956%2C43.859%2C1.638V249.95H284.407v57.729H263.476V249.95H219.619v117.8l43.857%2C1.637V347.539h20.931v22.63Zm-15.616%2C46.956H312.65V375.732l-43.859-1.638v43.031ZM661.357%2C249.95l-25.871%2C69.993%2C1.155-69.993H592.782V381.682l43.4%2C1.621-0.7-45.384%2C17.809%2C46.023%2C45.828%2C1.711L672.612%2C328.72l35.028-78.77H661.357Zm191.736%2C0-33.511%2C140.2%2C117.611%2C4.391L906.732%2C249.95H853.093Zm15.776%2C107.531%2C4.419-25.587%2C3.05-19.773q0.1-.529.419-3.067t1.053-9.094q0.417-3.277.789-6.025t0.575-4.971l1.369%2C15.438q0.527%2C4.754.843%2C7.876t0.526%2C4.917q2%2C16.074%2C2.208%2C18.4a18.547%2C18.547%2C0%2C0%2C0%2C.419%2C2.855l2.84%2C19.034h-18.51Zm94.188%2C59.644h42.7l2.16-15.436-48.687-1.818ZM577.166%2C385.607v31.518h43.859l-0.459-29.9ZM1083.22%2C249.95l-8%2C50.646q-1.68%2C10.572-3.05%2C23.579t-2.52%2C29.814q-3.9-37.426-9.15-64.815l-7.36-39.224h-37.76l-8.2%2C46.625q-3.48%2C20.2-5.69%2C42.612l-1.36%2C12.794-1.472-14.909q-1.578-15.327-5.681-42.187l-7.152-44.935H942.492l32.357%2C146%2C48.691%2C1.818%2C6.14-43.775q1.05-7.4%2C1.79-14.062t1.26-12.686q1.05-11.842%2C1.58-16.178c0.14%2C1.41.38%2C3.453%2C0.74%2C6.132s0.77%2C6.025%2C1.26%2C10.046q1.47%2C12.159%2C4.42%2C28.757l7.53%2C42.69%2C47.41%2C1.769%2C30.35-150.507h-42.8Zm-48.01%2C167.175h42.28l2.57-12.743-47.41-1.77ZM876.98%2C396.8l3.2%2C20.325h45.331l-3.931-18.66ZM707.9%2C413.109q17.671%2C6.87%2C33.131%2C6.872%2C22.4%2C0%2C37.023-15.649a52.481%2C52.481%2C0%2C0%2C0%2C7.812-10.934l-77.966-2.91v22.621Zm-70.223-25.243L649%2C417.125h47.334l-12.828-27.548Zm160.778%2C29.259h45.33l3.576-20.723-43.4-2.327Zm-551.221%2C54.2H275.79a80.435%2C80.435%2C0%2C0%2C1-.366%2C8.045%2C28.677%2C28.677%2C0%2C0%2C1-1.468%2C6.714%2C26.911%2C26.911%2C0%2C0%2C1-4.184%2C7.712%2C24.489%2C24.489%2C0%2C0%2C1-6.2%2C5.607%2C29%2C29%2C0%2C0%2C1-7.818%2C3.431%2C33.444%2C33.444%2C0%2C0%2C1-8.955%2C1.18%2C31.322%2C31.322%2C0%2C0%2C1-11.781-2.139%2C26.515%2C26.515%2C0%2C0%2C1-9.138-6.013%2C27.224%2C27.224%2C0%2C0%2C1-5.946-9.3%2C32.552%2C32.552%2C0%2C0%2C1-2.129-11.993%2C32.882%2C32.882%2C0%2C0%2C1%2C2.091-11.916%2C26.2%2C26.2%2C0%2C0%2C1%2C5.946-9.263%2C27%2C27%2C0%2C0%2C1%2C9.285-5.976%2C32.83%2C32.83%2C0%2C0%2C1%2C12.112-2.138%2C29.883%2C29.883%2C0%2C0%2C1%2C15.195%2C3.764%2C25.984%2C25.984%2C0%2C0%2C1%2C10.349%2C11.659l-13.653%2C5.68a13.939%2C13.939%2C0%2C0%2C0-4.954-6.566%2C12.383%2C12.383%2C0%2C0%2C0-6.937-1.993%2C13.911%2C13.911%2C0%2C0%2C0-5.871%2C1.215%2C12.772%2C12.772%2C0%2C0%2C0-4.516%2C3.469%2C16.744%2C16.744%2C0%2C0%2C0-2.935%2C5.423%2C22.2%2C22.2%2C0%2C0%2C0-1.064%2C7.087%2C22.5%2C22.5%2C0%2C0%2C0%2C.917%2C6.565%2C14.833%2C14.833%2C0%2C0%2C0%2C2.752%2C5.24%2C12.432%2C12.432%2C0%2C0%2C0%2C4.551%2C3.434%2C15.363%2C15.363%2C0%2C0%2C0%2C6.313%2C1.214%2C17.35%2C17.35%2C0%2C0%2C0%2C4.11-.478%2C10.794%2C10.794%2C0%2C0%2C0%2C3.561-1.549%2C8.808%2C8.808%2C0%2C0%2C0%2C2.6-2.767%2C11.145%2C11.145%2C0%2C0%2C0%2C1.4-4.132H247.236V471.33Zm175.215%2C21.475H401.9l-3.3%2C9.666H383.255l21.065-55.64h15.708l21.068%2C55.64H425.754Zm-3.816-11-6.461-18.523-6.458%2C18.523h12.919Zm131.979%2C20.663%2C9.395-55.64h14.24L585.334%2C476.5l11.01-29.665h14.24l9.4%2C55.64H605.666L600.9%2C470.444l-13.066%2C32.027H582.1l-12.4-32.027-4.772%2C32.027H550.614Zm198.556-55.64v55.64H734.782v-55.64H749.17Zm117.3%2C55.64v-55.64h14.389l26.569%2C34.019V446.831h14.315v55.64H907.423l-26.569-34.019v34.019H866.465ZM1067%2C471.33h28.56c0%2C2.951-.13%2C5.634-0.37%2C8.045a28.577%2C28.577%2C0%2C0%2C1-1.47%2C6.714%2C26.95%2C26.95%2C0%2C0%2C1-4.18%2C7.712%2C24.493%2C24.493%2C0%2C0%2C1-6.2%2C5.607%2C29.044%2C29.044%2C0%2C0%2C1-7.82%2C3.431%2C33.5%2C33.5%2C0%2C0%2C1-8.96%2C1.18%2C31.347%2C31.347%2C0%2C0%2C1-11.78-2.139%2C26.58%2C26.58%2C0%2C0%2C1-9.14-6.013%2C27.345%2C27.345%2C0%2C0%2C1-5.94-9.3%2C34.921%2C34.921%2C0%2C0%2C1-.04-23.909%2C26.108%2C26.108%2C0%2C0%2C1%2C5.95-9.263%2C27%2C27%2C0%2C0%2C1%2C9.28-5.976%2C32.823%2C32.823%2C0%2C0%2C1%2C12.11-2.138%2C29.859%2C29.859%2C0%2C0%2C1%2C15.19%2C3.764%2C26%2C26%2C0%2C0%2C1%2C10.36%2C11.659l-13.66%2C5.68a13.915%2C13.915%2C0%2C0%2C0-4.95-6.566%2C12.393%2C12.393%2C0%2C0%2C0-6.94-1.993%2C13.916%2C13.916%2C0%2C0%2C0-5.87%2C1.215%2C12.7%2C12.7%2C0%2C0%2C0-4.51%2C3.469%2C16.7%2C16.7%2C0%2C0%2C0-2.94%2C5.423%2C22.2%2C22.2%2C0%2C0%2C0-1.07%2C7.087%2C22.571%2C22.571%2C0%2C0%2C0%2C.92%2C6.565%2C14.719%2C14.719%2C0%2C0%2C0%2C2.76%2C5.24%2C12.42%2C12.42%2C0%2C0%2C0%2C4.55%2C3.434%2C15.309%2C15.309%2C0%2C0%2C0%2C6.31%2C1.214%2C17.332%2C17.332%2C0%2C0%2C0%2C4.11-.478%2C10.8%2C10.8%2C0%2C0%2C0%2C3.56-1.549%2C8.891%2C8.891%2C0%2C0%2C0%2C2.61-2.767%2C11.308%2C11.308%2C0%2C0%2C0%2C1.39-4.132H1067V471.33Z%22%20transform%3D%22translate(-204%20-247)%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E",
+      "favicon": null,
+      "ogImage": "https://www.hacksawgaming.com/meta_hacksawgaming-logo.png",
+      "logoHref": "/",
+      "logoAlt": "Logo"
+    },
+    "__llm_logo_reasoning": {
+      "selectedIndex": 0,
+      "reasoning": "Selected #0 because it is visible, located in the header, and links to the homepage, matching the brand 'Hacksaw Gaming'.",
+      "confidence": 0.95,
+      "source": "llm"
+    },
+    "__llm_button_reasoning": {
+      "primary": {
+        "index": 1,
+        "text": "VIEW ALL GAMES",
+        "reasoning": "Button #1 ('VIEW ALL GAMES') is the primary CTA due to its dark background color (#000000) and prominent placement, indicating a strong call to action."
+      },
+      "secondary": {
+        "index": 0,
+        "text": "TRY THEM NOW!",
+        "reasoning": "Button #0 ('TRY THEM NOW!') is selected as secondary due to its lighter background color (#FFFFFF) and supportive action text, making it less prominent than the primary button."
+      },
+      "confidence": 0.9
+    },
+    "personality": {
+      "tone": "modern",
+      "energy": "high",
+      "targetAudience": "online gaming enthusiasts"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.9,
+      "colors": 0.9,
+      "overall": 0.9
+    },
+    "__llm_metadata": {
+      "logoSelection": {
+        "llmCalled": true,
+        "llmSucceeded": true,
+        "finalSource": "llm",
+        "rawLogoSelection": {
+          "selectedLogoIndex": 0,
+          "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, and links to the homepage, matching the brand 'Hacksaw Gaming'.",
+          "confidence": 0.95
+        }
+      },
+      "buttonClassification": {
+        "llmCalled": true,
+        "llmSucceeded": true
+      }
+    },
+    "brandName": "Hacksaw Gaming",
+    "logo": "data:image/svg+xml;utf8,%3Csvg%20id%3D%22Logo%22%20height%3D%2288px%22%20width%3D%22300px%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20250%22%20data-fc-idx%3D%220%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20id%3D%22HACKSAW%22%20class%3D%22cls-1%22%20d%3D%22M481.774%2C399.89q18.615%2C20.093%2C45.856%2C20.091%2C11.569%2C0%2C26.189-5.922l1.566-29.265L469.7%2C381.6A69.861%2C69.861%2C0%2C0%2C0%2C481.774%2C399.89ZM334.966%2C376.564l-9.695%2C40.561H370.6l3.577-20.723h29.554l3.26%2C20.723h45.33l-7.682-36.466ZM379.908%2C249.95L350.582%2C372.639l109.674%2C4.1L433.546%2C249.95H379.908Zm15.776%2C107.531%2C4.417-25.587%2C3.049-19.773c0.069-.353.212-1.376%2C0.422-3.067s0.56-4.721%2C1.052-9.094q0.418-3.277.788-6.025t0.579-4.971l1.367%2C15.438q0.526%2C4.754.842%2C7.876t0.525%2C4.917q2%2C16.074%2C2.209%2C18.4a18.215%2C18.215%2C0%2C0%2C0%2C.421%2C2.855l2.84%2C19.034H395.684ZM537.356%2C370.7a24.569%2C24.569%2C0%2C0%2C1-8.677-8.248%2C42.125%2C42.125%2C0%2C0%2C1-5.418-13.215%2C75.818%2C75.818%2C0%2C0%2C1-1.891-17.765q0-20.512%2C7.572-32.141%2C7.572-11.526%2C21.034-11.525%2C10.31%2C0%2C20.088%2C9.831V251.005a63.169%2C63.169%2C0%2C0%2C0-21.667-4.017q-32.712%2C0-52.269%2C23.261-19.565%2C23.368-19.562%2C61.959c0%2C17.777%2C2.948%2C32.9%2C8.753%2C45.462L571%2C380.87l0.957-17.893q-11.466%2C10.572-22.821%2C10.574A23.881%2C23.881%2C0%2C0%2C1%2C537.356%2C370.7Zm191.633-45.728a55.314%2C55.314%2C0%2C0%2C0%2C8.2%2C11%2C97.8%2C97.8%2C0%2C0%2C0%2C12.2%2C10.732l7.152%2C5.6q7.783%2C6.237%2C7.785%2C12.794a9.477%2C9.477%2C0%2C0%2C1-3.576%2C7.558%2C13.866%2C13.866%2C0%2C0%2C1-9.257%2C3.016q-15.041%2C0-27.976-17.765v28.661l77.966%2C2.911c4.5-8.317%2C6.8-17.9%2C6.8-28.823q0-14.166-6.1-24.741-5.992-10.572-19.878-20.62l-6.943-5.178q-8.939-6.45-8.936-13.008a8.729%2C8.729%2C0%2C0%2C1%2C3.362-6.872%2C11.906%2C11.906%2C0%2C0%2C1%2C8.311-2.959q6.624%2C0%2C13.462%2C4.81a46.565%2C46.565%2C0%2C0%2C1%2C12.2%2C13.166v-49.91q-15.881-8.347-31.552-8.351-17.568%2C0-29.974%2C10.574a44.894%2C44.894%2C0%2C0%2C0-7.994%2C8.513A60.58%2C60.58%2C0%2C0%2C0%2C722.889%2C300.6a53.167%2C53.167%2C0%2C0%2C0%2C1.472%2C12.686A46.5%2C46.5%2C0%2C0%2C0%2C728.989%2C324.968ZM204%2C417.125h43.858V373.313L204%2C371.675v45.45Zm80.4-46.956%2C43.859%2C1.638V249.95H284.407v57.729H263.476V249.95H219.619v117.8l43.857%2C1.637V347.539h20.931v22.63Zm-15.616%2C46.956H312.65V375.732l-43.859-1.638v43.031ZM661.357%2C249.95l-25.871%2C69.993%2C1.155-69.993H592.782V381.682l43.4%2C1.621-0.7-45.384%2C17.809%2C46.023%2C45.828%2C1.711L672.612%2C328.72l35.028-78.77H661.357Zm191.736%2C0-33.511%2C140.2%2C117.611%2C4.391L906.732%2C249.95H853.093Zm15.776%2C107.531%2C4.419-25.587%2C3.05-19.773q0.1-.529.419-3.067t1.053-9.094q0.417-3.277.789-6.025t0.575-4.971l1.369%2C15.438q0.527%2C4.754.843%2C7.876t0.526%2C4.917q2%2C16.074%2C2.208%2C18.4a18.547%2C18.547%2C0%2C0%2C0%2C.419%2C2.855l2.84%2C19.034h-18.51Zm94.188%2C59.644h42.7l2.16-15.436-48.687-1.818ZM577.166%2C385.607v31.518h43.859l-0.459-29.9ZM1083.22%2C249.95l-8%2C50.646q-1.68%2C10.572-3.05%2C23.579t-2.52%2C29.814q-3.9-37.426-9.15-64.815l-7.36-39.224h-37.76l-8.2%2C46.625q-3.48%2C20.2-5.69%2C42.612l-1.36%2C12.794-1.472-14.909q-1.578-15.327-5.681-42.187l-7.152-44.935H942.492l32.357%2C146%2C48.691%2C1.818%2C6.14-43.775q1.05-7.4%2C1.79-14.062t1.26-12.686q1.05-11.842%2C1.58-16.178c0.14%2C1.41.38%2C3.453%2C0.74%2C6.132s0.77%2C6.025%2C1.26%2C10.046q1.47%2C12.159%2C4.42%2C28.757l7.53%2C42.69%2C47.41%2C1.769%2C30.35-150.507h-42.8Zm-48.01%2C167.175h42.28l2.57-12.743-47.41-1.77ZM876.98%2C396.8l3.2%2C20.325h45.331l-3.931-18.66ZM707.9%2C413.109q17.671%2C6.87%2C33.131%2C6.872%2C22.4%2C0%2C37.023-15.649a52.481%2C52.481%2C0%2C0%2C0%2C7.812-10.934l-77.966-2.91v22.621Zm-70.223-25.243L649%2C417.125h47.334l-12.828-27.548Zm160.778%2C29.259h45.33l3.576-20.723-43.4-2.327Zm-551.221%2C54.2H275.79a80.435%2C80.435%2C0%2C0%2C1-.366%2C8.045%2C28.677%2C28.677%2C0%2C0%2C1-1.468%2C6.714%2C26.911%2C26.911%2C0%2C0%2C1-4.184%2C7.712%2C24.489%2C24.489%2C0%2C0%2C1-6.2%2C5.607%2C29%2C29%2C0%2C0%2C1-7.818%2C3.431%2C33.444%2C33.444%2C0%2C0%2C1-8.955%2C1.18%2C31.322%2C31.322%2C0%2C0%2C1-11.781-2.139%2C26.515%2C26.515%2C0%2C0%2C1-9.138-6.013%2C27.224%2C27.224%2C0%2C0%2C1-5.946-9.3%2C32.552%2C32.552%2C0%2C0%2C1-2.129-11.993%2C32.882%2C32.882%2C0%2C0%2C1%2C2.091-11.916%2C26.2%2C26.2%2C0%2C0%2C1%2C5.946-9.263%2C27%2C27%2C0%2C0%2C1%2C9.285-5.976%2C32.83%2C32.83%2C0%2C0%2C1%2C12.112-2.138%2C29.883%2C29.883%2C0%2C0%2C1%2C15.195%2C3.764%2C25.984%2C25.984%2C0%2C0%2C1%2C10.349%2C11.659l-13.653%2C5.68a13.939%2C13.939%2C0%2C0%2C0-4.954-6.566%2C12.383%2C12.383%2C0%2C0%2C0-6.937-1.993%2C13.911%2C13.911%2C0%2C0%2C0-5.871%2C1.215%2C12.772%2C12.772%2C0%2C0%2C0-4.516%2C3.469%2C16.744%2C16.744%2C0%2C0%2C0-2.935%2C5.423%2C22.2%2C22.2%2C0%2C0%2C0-1.064%2C7.087%2C22.5%2C22.5%2C0%2C0%2C0%2C.917%2C6.565%2C14.833%2C14.833%2C0%2C0%2C0%2C2.752%2C5.24%2C12.432%2C12.432%2C0%2C0%2C0%2C4.551%2C3.434%2C15.363%2C15.363%2C0%2C0%2C0%2C6.313%2C1.214%2C17.35%2C17.35%2C0%2C0%2C0%2C4.11-.478%2C10.794%2C10.794%2C0%2C0%2C0%2C3.561-1.549%2C8.808%2C8.808%2C0%2C0%2C0%2C2.6-2.767%2C11.145%2C11.145%2C0%2C0%2C0%2C1.4-4.132H247.236V471.33Zm175.215%2C21.475H401.9l-3.3%2C9.666H383.255l21.065-55.64h15.708l21.068%2C55.64H425.754Zm-3.816-11-6.461-18.523-6.458%2C18.523h12.919Zm131.979%2C20.663%2C9.395-55.64h14.24L585.334%2C476.5l11.01-29.665h14.24l9.4%2C55.64H605.666L600.9%2C470.444l-13.066%2C32.027H582.1l-12.4-32.027-4.772%2C32.027H550.614Zm198.556-55.64v55.64H734.782v-55.64H749.17Zm117.3%2C55.64v-55.64h14.389l26.569%2C34.019V446.831h14.315v55.64H907.423l-26.569-34.019v34.019H866.465ZM1067%2C471.33h28.56c0%2C2.951-.13%2C5.634-0.37%2C8.045a28.577%2C28.577%2C0%2C0%2C1-1.47%2C6.714%2C26.95%2C26.95%2C0%2C0%2C1-4.18%2C7.712%2C24.493%2C24.493%2C0%2C0%2C1-6.2%2C5.607%2C29.044%2C29.044%2C0%2C0%2C1-7.82%2C3.431%2C33.5%2C33.5%2C0%2C0%2C1-8.96%2C1.18%2C31.347%2C31.347%2C0%2C0%2C1-11.78-2.139%2C26.58%2C26.58%2C0%2C0%2C1-9.14-6.013%2C27.345%2C27.345%2C0%2C0%2C1-5.94-9.3%2C34.921%2C34.921%2C0%2C0%2C1-.04-23.909%2C26.108%2C26.108%2C0%2C0%2C1%2C5.95-9.263%2C27%2C27%2C0%2C0%2C1%2C9.28-5.976%2C32.823%2C32.823%2C0%2C0%2C1%2C12.11-2.138%2C29.859%2C29.859%2C0%2C0%2C1%2C15.19%2C3.764%2C26%2C26%2C0%2C0%2C1%2C10.36%2C11.659l-13.66%2C5.68a13.915%2C13.915%2C0%2C0%2C0-4.95-6.566%2C12.393%2C12.393%2C0%2C0%2C0-6.94-1.993%2C13.916%2C13.916%2C0%2C0%2C0-5.87%2C1.215%2C12.7%2C12.7%2C0%2C0%2C0-4.51%2C3.469%2C16.7%2C16.7%2C0%2C0%2C0-2.94%2C5.423%2C22.2%2C22.2%2C0%2C0%2C0-1.07%2C7.087%2C22.571%2C22.571%2C0%2C0%2C0%2C.92%2C6.565%2C14.719%2C14.719%2C0%2C0%2C0%2C2.76%2C5.24%2C12.42%2C12.42%2C0%2C0%2C0%2C4.55%2C3.434%2C15.309%2C15.309%2C0%2C0%2C0%2C6.31%2C1.214%2C17.332%2C17.332%2C0%2C0%2C0%2C4.11-.478%2C10.8%2C10.8%2C0%2C0%2C0%2C3.56-1.549%2C8.891%2C8.891%2C0%2C0%2C0%2C2.61-2.767%2C11.308%2C11.308%2C0%2C0%2C0%2C1.39-4.132H1067V471.33Z%22%20transform%3D%22translate(-204%20-247)%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  "metadata": {
+    "og:description": "We are a premium supplier of slots, scratch cards and instant win games to the online gaming industry.",
+    "og:type": "website",
+    "og:image": "https://www.hacksawgaming.com/meta_hacksawgaming-logo.png",
+    "twitter:title": "Hacksaw Gaming | Slots provider, scratchcards & instant win games",
+    "theme-color": "#4AAF6C",
+    "keywords": "slots, provider, instant, win, scratch, cards, premium, supplier, hacksaw, gaming, online, industry",
+    "og:title": "Hacksaw Gaming | Slots provider, scratchcards & instant win games",
+    "author": "Hacksaw Gaming",
+    "twitter:card": "summary",
+    "apple-mobile-web-app-status-bar-style": "black",
+    "description": "We are a premium supplier of slots, scratch cards and instant win games to the online gaming industry.",
+    "ogTitle": "Hacksaw Gaming | Slots provider, scratchcards & instant win games",
+    "language": "en",
+    "ogSiteName": "Hacksaw Gaming",
+    "twitter:image": "https://www.hacksawgaming.com/meta_hacksawgaming-logo.png",
+    "twitter:url": "https://www.hacksawgaming.com/",
+    "apple-mobile-web-app-capable": "yes",
+    "og:url": "https://www.facebook.com/hacksawgamingofficial/",
+    "image": "https://www.hacksawgaming.com/meta_hacksawgaming-logo.png",
+    "og:site_name": "Hacksaw Gaming",
+    "title": "Hacksaw Gaming | Slots provider, scratchcards & instant win games",
+    "twitter:description": "We are a premium supplier of slots, scratch cards and instant win games to the online gaming industry.",
+    "viewport": "width=device-width, initial-scale=1.0",
+    "ogDescription": "We are a premium supplier of slots, scratch cards and instant win games to the online gaming industry.",
+    "ogUrl": "https://www.facebook.com/hacksawgamingofficial/",
+    "ogImage": "https://www.hacksawgaming.com/meta_hacksawgaming-logo.png",
+    "scrapeId": "01a0887e-b65d-77be-ac6d-f030d4503da9",
+    "sourceURL": "https://www.hacksawgaming.com/",
+    "url": "https://www.hacksawgaming.com/",
+    "statusCode": 200,
+    "contentType": "text/html; charset=utf-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "97661b98-3449-4728-bfa9-b43c209d2832",
+    "creditsUsed": 1,
+    "concurrencyLimited": false
+  },
+  "images": [
+    "https://www.hacksawgaming.com/images/seals/18-gamble-responsible-logo.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_betsson.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_videoslots.png",
+    "https://www.hacksawgaming.com/images/seals/mga-logo.png",
+    "https://www.hacksawgaming.com/images/casino_type_thumbnails/backgrounds/slots_background.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/logo%20(2).png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/Relax_Gaming_Black.png",
+    "https://www.hacksawgaming.com/images/seals/spelinspektionen.png",
+    "https://www.hacksawgaming.com/images/seals/ukgc-logo.png",
+    "https://www.hacksawgaming.com/images/seals/begambleaware-logo.png",
+    "https://www.hacksawgaming.com/images/seals/ecogra-logo.png",
+    "https://www.hacksawgaming.com/images/casino_type_thumbnails/scratchcards.png",
+    "https://www.hacksawgaming.com/images/casino_type_thumbnails/backgrounds/scratchcards_background.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/LOGO_FDJ_UNITED_2L_BleuFonce_RVB.png",
+    "https://www.hacksawgaming.com/images/casino_type_thumbnails/backgrounds/instantwin_background.png",
+    "https://www.hacksawgaming.com/images/h_grey.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/bet365-Logo-Black%20(3).png",
+    "https://www.hacksawgaming.com/images/backgrounds/developer_program_background-desktop.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/Logo-1.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/logo_lottomatica_blu.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_gig.png",
+    "https://www.hacksawgaming.com/images/seals/iomg-logo.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_comeon.png",
+    "https://www.hacksawgaming.com/images/seals/iso2.png?%3E",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/Logo%20Black%20900x272.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_whitehat.png",
+    "https://www.hacksawgaming.com/images/seals/responsible-gaming-foundation-logo.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_wildz.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/Flutter%20Entertainment.png",
+    "https://www.hacksawgaming.com/images/h_white.png",
+    "https://www.hacksawgaming.com/images/backgrounds/developer_program_background-mobile.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_mrgreen.png",
+    "https://www-live.hacksawgaming.com/partners_thumbnails/op_leov.png",
+    "https://www.hacksawgaming.com/images/casino_type_thumbnails/ghost.png"
+  ]
+}

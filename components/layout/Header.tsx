@@ -1,164 +1,140 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import {
-  company,
-  companyHref,
-  partnerHref,
-  partnersNav,
-  productHref,
-  products,
-  SITE_NAME,
-  solutionHref,
-  solutions,
-} from "@/lib/navigation";
-import {
-  MobileAccordionSection,
-  NavDropdown,
-} from "@/components/layout/NavDropdown";
+import { cn } from "@/lib/cn";
+import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { NavDropdown } from "@/components/layout/NavDropdown";
+import { gamesNav, mainNav } from "@/lib/navigation";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
+
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    if (menuOpen) setMenuOpen(false);
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
-  const productItems = products.map((p) => ({
-    label: p.label,
-    href: productHref(p.slug),
-  }));
-  const solutionItems = solutions.map((s) => ({
-    label: s.label,
-    href: solutionHref(s.slug),
-  }));
-  const partnerItems = partnersNav.map((p) => ({
-    label: p.label,
-    href: partnerHref(p.slug),
-  }));
-  const companyItems = company.map((c) => ({
-    label: c.label,
-    href: companyHref(c.slug),
-  }));
+  const isHome = pathname === "/";
 
-  const closeMobile = () => setMobileOpen(false);
-
+  // The bar never goes transparent: the homepage hero is a light illustration
+  // and white nav over that sky is unreadable.
   return (
-    <header
-      data-tone="dark"
-      className={`sticky top-0 z-40 w-full text-foreground transition-[background-color,backdrop-filter] duration-300 ${
-        scrolled ? "bg-black/85 backdrop-blur-xl" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center text-foreground"
-          aria-label={SITE_NAME}
-        >
-          <Logo />
-        </Link>
-
-        <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Primary"
-        >
-          <NavDropdown label="Products" items={productItems} />
-          <NavDropdown label="Solutions" items={solutionItems} />
-          <NavDropdown label="Partners" items={partnerItems} />
-          <NavDropdown label="Company" items={companyItems} align="right" />
+    <header className="fixed inset-x-0 top-0 z-50 bg-ink">
+      <Container size="wide">
+        <div className="flex h-[76px] items-center justify-between gap-6">
           <Link
-            href="/demo"
-            className="rounded-card px-3 py-2 text-[0.8125rem] text-foreground/80 transition-colors hover:text-foreground"
+            href="/"
+            aria-label="BRRR Games — home"
+            className="text-white transition-colors duration-200 hover:text-accent"
           >
-            Demo
+            <Logo />
           </Link>
-          <Link
-            href="/contact"
-            className="ml-2 rounded-card bg-accent px-5 py-2.5 text-[0.8125rem] font-medium text-white transition-colors hover:bg-accent-hover"
+
+          <nav className="hidden items-center gap-6 xl:flex">
+            <Link
+              href="/"
+              className={cn(
+                "label-caps py-2 transition-colors duration-200",
+                isHome ? "text-accent" : "text-white/85 hover:text-white",
+              )}
+            >
+              Home
+            </Link>
+            <NavDropdown
+              label="Games"
+              items={gamesNav}
+              active={pathname.startsWith("/games")}
+            />
+            {mainNav
+              .filter((item) => item.href !== "/")
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "label-caps py-2 transition-colors duration-200",
+                    pathname === item.href ||
+                      (item.href !== "/" && pathname.startsWith(item.href))
+                      ? "text-accent"
+                      : "text-white/85 hover:text-white",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+          </nav>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="rounded-card p-2 text-white xl:hidden"
           >
-            Contact Us
-          </Link>
-        </nav>
+            {menuOpen ? (
+              <X className="size-6" />
+            ) : (
+              <Menu className="size-6" />
+            )}
+          </button>
+        </div>
+      </Container>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-card p-2 text-foreground lg:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-          <span className="sr-only">Toggle menu</span>
-        </button>
-      </div>
-
-      {mobileOpen ? (
-        <motion.div
-          id="mobile-nav"
-          className="fixed inset-0 top-16 z-40 bg-black/98 backdrop-blur-lg lg:hidden"
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 16 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="mx-auto max-h-[calc(100vh-4rem)] max-w-7xl overflow-y-auto px-4 pb-10 pt-2">
-            <MobileAccordionSection
-              title="Products"
-              items={productItems}
-              onNavigate={closeMobile}
-            />
-            <MobileAccordionSection
-              title="Solutions"
-              items={solutionItems}
-              onNavigate={closeMobile}
-            />
-            <MobileAccordionSection
-              title="Partners"
-              items={partnerItems}
-              onNavigate={closeMobile}
-            />
-            <MobileAccordionSection
-              title="Company"
-              items={companyItems}
-              onNavigate={closeMobile}
-            />
-            <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-              <Link
-                href="/demo"
-                className="rounded-card px-2 py-3 text-base"
-                onClick={closeMobile}
-              >
-                Demo
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-card bg-accent px-4 py-3 text-center text-[0.9375rem] font-medium text-white"
-                onClick={closeMobile}
-              >
-                Contact Us
-              </Link>
+      {menuOpen ? (
+        <div className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/12 bg-ink xl:hidden">
+          <Container size="wide" className="py-8">
+            <MobileLink href="/" label="Home" />
+            <div className="border-b border-white/12 py-6">
+              <p className="label-caps text-accent">Games</p>
+              <ul className="mt-4 space-y-3">
+                {gamesNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="block text-lg text-white/80 hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </motion.div>
+            {mainNav
+              .filter((item) => item.href !== "/")
+              .map((item) => (
+                <MobileLink
+                  key={item.href}
+                  href={item.href}
+                  label={item.label}
+                />
+              ))}
+          </Container>
+        </div>
       ) : null}
     </header>
+  );
+}
+
+function MobileLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="block border-b border-white/12 py-5 text-lg text-white/80 hover:text-white"
+    >
+      {label}
+    </Link>
   );
 }

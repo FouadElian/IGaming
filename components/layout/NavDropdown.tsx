@@ -1,151 +1,111 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-
-export type DropdownItem = { label: string; href: string };
-
-type NavDropdownProps = {
-  label: string;
-  items: DropdownItem[];
-  align?: "left" | "right";
-};
+import { cn } from "@/lib/cn";
+import type { NavLink } from "@/lib/navigation";
 
 export function NavDropdown({
   label,
   items,
-  align = "left",
-}: NavDropdownProps) {
+  active,
+}: {
+  label: string;
+  items: readonly NavLink[];
+  active?: boolean;
+}) {
   const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const id = useId();
+  const panelId = useId();
 
-  const clearTimer = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
+  useEffect(() => {
+    if (!open) return;
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
     }
-  };
+    function onPointer(e: PointerEvent) {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    }
 
-  const scheduleClose = () => {
-    clearTimer();
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
+
+  function scheduleClose() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpen(false), 120);
-  };
+  }
 
-  const openNow = () => {
-    clearTimer();
-    setOpen(true);
-  };
-
-  useEffect(() => () => clearTimer(), []);
+  function cancelClose() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }
 
   return (
     <div
+      ref={wrapRef}
       className="relative"
-      onMouseEnter={openNow}
-      onMouseLeave={scheduleClose}
+      onPointerEnter={() => {
+        cancelClose();
+        setOpen(true);
+      }}
+      onPointerLeave={scheduleClose}
     >
       <button
         type="button"
-        className="flex items-center gap-1 rounded-card px-3 py-2 text-[0.8125rem] text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-expanded={open}
-        aria-haspopup="true"
-        aria-controls={`${id}-panel`}
-        onFocus={openNow}
-        onBlur={() => scheduleClose()}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "label-caps flex items-center gap-1.5 py-2 transition-colors duration-200",
+          active || open ? "text-accent" : "text-white/85 hover:text-white",
+        )}
       >
         {label}
         <ChevronDown
-          className={`size-4 opacity-70 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           aria-hidden
+          className={cn(
+            "size-3.5 transition-transform duration-200",
+            open && "rotate-180",
+          )}
         />
       </button>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id={`${id}-panel`}
-            role="menu"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute top-full z-50 mt-2 min-w-[240px] rounded-card border border-border bg-black/95 p-2 backdrop-blur-md ${align === "right" ? "right-0" : "left-0"}`}
-            onMouseEnter={openNow}
-            onMouseLeave={scheduleClose}
-          >
-            <ul className="flex flex-col gap-0.5">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    role="menuitem"
-                    className="block rounded-card px-3 py-2 text-[0.8125rem] text-foreground/75 transition-colors hover:bg-white/6 hover:text-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-export function MobileAccordionSection({
-  title,
-  items,
-  onNavigate,
-}: {
-  title: string;
-  items: DropdownItem[];
-  onNavigate?: () => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-
-  const toggle = useCallback(() => setExpanded((v) => !v), []);
-
-  return (
-    <div className="border-b border-border py-1">
-      <button
-        type="button"
-        onClick={toggle}
-        className="flex w-full items-center justify-between py-3 text-left text-base text-foreground"
-      >
-        {title}
-        <ChevronDown
-          className={`size-5 opacity-70 transition-transform ${expanded ? "rotate-180" : ""}`}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <ul className="flex flex-col gap-1 pb-3 pl-1">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block rounded-lg py-2 text-sm text-muted hover:text-foreground"
-                    onClick={onNavigate}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {open ? (
+        <div
+          id={panelId}
+          onPointerEnter={cancelClose}
+          onPointerLeave={scheduleClose}
+          className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3"
+        >
+          <ul className="rounded-card border border-white/12 bg-ink py-2">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block px-5 py-2.5 text-[0.9375rem] text-white/75 transition-colors duration-200 hover:bg-white/6 hover:text-accent"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

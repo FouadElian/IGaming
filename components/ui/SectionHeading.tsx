@@ -1,66 +1,66 @@
 import { cn } from "@/lib/cn";
-import { Reveal } from "./Reveal";
+import type { ReactNode } from "react";
 
-type SectionHeadingProps = {
-  /** Small label rendered above the title. Sentence case — never uppercase. */
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  /**
-   * `split` is the house pattern: an oversized left heading with a short
-   * paragraph in a narrow right column. `stack` keeps them in one column.
-   */
-  layout?: "split" | "stack";
-  className?: string;
-  titleClassName?: string;
-};
-
-export function SectionHeading({
-  eyebrow,
+/**
+ * SOFTSWISS opens every section the same way: heading hard left, one short
+ * paragraph in a right-hand column. It is the backbone of the page, so this
+ * is the only heading primitive — Hacksaw's centered heading + centered dek
+ * is retired (DESIGN.md ▸ Components).
+ *
+ * `voice` picks which display face speaks. `wide` is the SOFTSWISS voice
+ * (Outfit, light, sentence case); `condensed` is the Hacksaw voice (Anton,
+ * uppercase). The two never appear in the same block.
+ */
+export function SplitHeading({
   title,
-  description,
-  layout = "split",
+  body,
+  voice = "wide",
+  action,
   className,
-  titleClassName,
-}: SectionHeadingProps) {
-  const heading = (
-    <>
-      {eyebrow ? (
-        <p className="mb-5 flex items-center gap-2.5 text-sm text-muted">
-          <span className="inline-block h-px w-6 bg-accent" />
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2 className={cn("display-lg text-balance text-foreground", titleClassName)}>
-        {title}
-      </h2>
-    </>
-  );
-
-  if (layout === "stack" || !description) {
-    return (
-      <Reveal className={cn("max-w-3xl", className)}>
-        {heading}
-        {description ? (
-          <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted">
-            {description}
-          </p>
-        ) : null}
-      </Reveal>
-    );
-  }
-
+}: {
+  title: ReactNode;
+  body?: ReactNode;
+  voice?: "wide" | "condensed";
+  action?: ReactNode;
+  className?: string;
+}) {
   return (
-    <Reveal
+    <div
       className={cn(
-        "grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-16",
+        "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12",
         className,
       )}
     >
-      <div>{heading}</div>
-      <p className="max-w-md text-pretty text-base leading-relaxed text-muted lg:pt-2">
-        {description}
-      </p>
-    </Reveal>
+      <div className="lg:col-span-5">
+        <h2 className={voice === "wide" ? "wide-xl" : "display-xl"}>{title}</h2>
+        {action ? <div className="mt-8">{action}</div> : null}
+      </div>
+      {body ? (
+        <p className="dek max-w-[46ch] text-muted lg:col-span-6 lg:col-start-7 lg:pt-3">
+          {body}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * The accent numeral SOFTSWISS prefixes to headings (`+1 Partner Product`,
+ * `800+ Partners & Clients`). Numbers are the accent's main job.
+ */
+export function HeadingNumber({ children }: { children: ReactNode }) {
+  return <span className="text-accent-fg">{children}</span>;
+}
+
+/** Small uppercase kicker. */
+export function Eyebrow({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={cn("label-caps text-[0.6875rem]", className)}>{children}</p>
   );
 }

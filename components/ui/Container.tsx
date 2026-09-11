@@ -12,13 +12,14 @@ export function Container({
 }: ContainerProps) {
   const max =
     size === "wide"
-      ? "max-w-[88rem]"
+      ? "max-w-[92rem]"
       : size === "narrow"
-        ? "max-w-4xl"
-        : "max-w-7xl";
+        ? "max-w-3xl"
+        : "max-w-[87.5rem]";
+
   return (
     <div
-      className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", max, className)}
+      className={cn("mx-auto w-full px-5 sm:px-8 lg:px-10", max, className)}
       {...rest}
     />
   );

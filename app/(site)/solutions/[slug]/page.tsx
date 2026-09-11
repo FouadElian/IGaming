@@ -1,13 +1,20 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
-import {
-  isValidSolutionSlug,
-  labelForSolutionSlug,
-  solutions,
-} from "@/lib/navigation";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ComingSoon } from "@/components/layout/ComingSoon";
+import { isValidSolutionSlug, labelForSolutionSlug, solutions } from "@/lib/navigation";
 
 export function generateStaticParams() {
-  return solutions.map((s) => ({ slug: s.slug }));
+  return solutions.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const title = labelForSolutionSlug(slug);
+  return title ? { title } : {};
 }
 
 export default async function SolutionPage({
@@ -17,6 +24,5 @@ export default async function SolutionPage({
 }) {
   const { slug } = await params;
   if (!isValidSolutionSlug(slug)) notFound();
-  const title = labelForSolutionSlug(slug) ?? slug;
-  return <PlaceholderPage title={title} />;
+  return <ComingSoon />;
 }

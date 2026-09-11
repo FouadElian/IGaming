@@ -1,119 +1,31 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
-import { useHydrated } from "@/lib/use-hydrated";
 
-type RevealProps = {
-  children: ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-  as?: "div" | "section" | "li" | "article";
-  once?: boolean;
-};
-
-const easing = [0.22, 1, 0.36, 1] as const;
-
+/** One 16px fade-rise per section. Neither source site choreographs more. */
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
   className,
-  as = "div",
-  once = true,
-}: RevealProps) {
-  const hydrated = useHydrated();
-  const variants: Variants = {
-    hidden: { opacity: 0, y, filter: "blur(6px)" },
-    show: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.7, delay, ease: easing },
-    },
-  };
-
-  const MotionTag = motion[as];
-
-  return (
-    <MotionTag
-      className={className}
-      variants={variants}
-      initial="hidden"
-      {...(hydrated
-        ? {
-            whileInView: "show" as const,
-            viewport: { once, margin: "-80px" },
-          }
-        : { animate: "hidden" as const })}
-    >
-      {children}
-    </MotionTag>
-  );
-}
-
-export function RevealStagger({
-  children,
-  className,
-  stagger = 0.08,
-  as = "div",
-  once = true,
 }: {
   children: ReactNode;
+  delay?: number;
   className?: string;
-  stagger?: number;
-  as?: "div" | "ul" | "ol" | "section";
-  once?: boolean;
 }) {
-  const hydrated = useHydrated();
-  const MotionTag = motion[as];
-  return (
-    <MotionTag
-      className={className}
-      initial="hidden"
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: stagger } },
-      }}
-      {...(hydrated
-        ? {
-            whileInView: "show" as const,
-            viewport: { once, margin: "-80px" },
-          }
-        : { animate: "hidden" as const })}
-    >
-      {children}
-    </MotionTag>
-  );
-}
+  const reduced = useReducedMotion();
 
-export function RevealItem({
-  children,
-  className,
-  y = 20,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  y?: number;
-  as?: "div" | "li" | "article";
-}) {
-  const MotionTag = motion[as];
+  if (reduced) return <div className={className}>{children}</div>;
+
   return (
-    <MotionTag
+    <motion.div
       className={className}
-      variants={{
-        hidden: { opacity: 0, y, filter: "blur(4px)" },
-        show: {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          transition: { duration: 0.6, ease: easing },
-        },
-      }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
-    </MotionTag>
+    </motion.div>
   );
 }

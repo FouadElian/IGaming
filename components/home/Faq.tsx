@@ -1,99 +1,117 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SplitHeading } from "@/components/ui/SectionHeading";
+import { contactEmail } from "@/lib/navigation";
+import { cn } from "@/lib/cn";
 
+/**
+ * SOFTSWISS's most distinctive component. Numbered rows with an accent index
+ * and a light wide question — and the open row **inverts from black to white**
+ * rather than just expanding. That inversion is the whole point, so the row
+ * sets `data-tone` and lets the tokens flip the entire subtree.
+ */
 const faqs = [
   {
-    q: "What does the product portfolio include?",
-    a: "Four products: Casino Platform, Sportsbook, Game Aggregator and Affiliate System. Each integrates with the next, so they can be run standalone or as one interoperable ecosystem.",
+    q: "What does the BRRR product portfolio include?",
+    a: "Four core products — Casino Platform, Sportsbook, Game Aggregator and Prediction Markets — plus the Affiliate System as a partner product. Each integrates with the next, so solutions are simply the ways we deliver that portfolio against your licensing requirements and integration method.",
   },
   {
-    q: "Can the products work as standalone modules?",
-    a: "Yes. Every product is independently deployable against your existing platform, and shares one player wallet, one identity and one analytics layer when deployed together.",
+    q: "Can BRRR products work as standalone solutions?",
+    a: "Yes. Every module runs standalone against your existing wallet through our API. Operators commonly start with the aggregator or the sportsbook and migrate the rest of the stack later, with no downtime during the cutover.",
   },
   {
-    q: "Which markets are you licensed for?",
-    a: "The platform is certified across 38 regulated markets, including MGA, UKGC, ONJN Romania, SPA Brazil and the Western Cape Gambling & Racing Board.",
+    q: "What launch models and integration methods are available?",
+    a: "Turnkey on our licence, integration against your own, or a hybrid where we supply the platform and you retain payments. A turnkey brand goes live in six to eight weeks; a self-licensed integration typically takes ten to twelve, most of which is certification rather than engineering.",
   },
   {
-    q: "How long does migration take?",
-    a: "Typical turnkey launches go live in 8 weeks. Migrations from an incumbent provider run zero-downtime, with player balances and history carried across.",
+    q: "How does BRRR support regulated market entry?",
+    a: "We maintain certifications in 35 jurisdictions centrally, so opening a market is a configuration change rather than a project. Our compliance team handles the submission, the technical adaptations and the ongoing reporting obligations.",
   },
   {
-    q: "What support do operators get after launch?",
-    a: "24/7 managed support, a dedicated technical account manager, and a quarterly roadmap review covering content, payments and regulatory changes.",
+    q: "Who owns the player data?",
+    a: "You do. Data is held in your own tenant, exportable in full at any time, and we never resell or aggregate it across operators.",
   },
-];
-
-const easing = [0.22, 1, 0.36, 1] as const;
+  {
+    q: "What compliance and security standards are supported?",
+    a: "Tier-1 licensing standards, GLI-19 tested RNG, ISO 27001 information security and PCI DSS Level 1 for payment handling, with independent penetration testing twice a year.",
+  },
+] as const;
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <>
-      <Section tone="dark" pad="tight">
+      <Section pad="none" className="pt-20 pb-14 lg:pt-28 lg:pb-16">
         <Container>
-          <SectionHeading
+          <SplitHeading
             title="FAQ"
-            description="Find clear answers about our products, support, and compliance."
+            body="Clear answers about BRRR products, support and compliance."
           />
         </Container>
       </Section>
 
-      <ul>
-        {faqs.map((item, i) => {
+      <div>
+        {faqs.map((f, i) => {
           const isOpen = open === i;
           return (
-            // The open row inverts to the light band — the row divider is the
-            // band edge itself, so there are no borders between rows.
-            <li key={item.q} data-tone={isOpen ? "light" : "dark"}>
-              <div className="bg-background text-foreground transition-colors">
-                <Container>
+            <div
+              key={f.q}
+              data-tone={isOpen ? "paper" : "ink"}
+              className="border-b border-rule bg-background text-foreground transition-colors duration-200"
+            >
+              <Container>
+                <h3>
                   <button
                     type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="grid w-full grid-cols-[3rem_1fr_2rem] items-start gap-4 py-8 text-left sm:grid-cols-[6rem_1fr_2rem]"
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="grid w-full grid-cols-[3rem_1fr_2rem] items-start gap-4 py-8 text-left sm:grid-cols-[6rem_1fr_3rem] lg:py-10"
                   >
-                    <span className="text-2xl text-accent">
+                    <span className="index-number pt-1">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="display-md text-foreground">{item.q}</span>
+                    <span className="wide-lg max-w-[26ch]">{f.q}</span>
                     <ChevronDown
-                      className={`mt-1 size-5 justify-self-end text-foreground transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      strokeWidth={1.5}
+                      aria-hidden
+                      className={cn(
+                        "mt-2 size-5 justify-self-end transition-transform duration-200",
+                        isOpen && "rotate-180",
+                      )}
                     />
                   </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen ? (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: easing }}
-                        className="overflow-hidden"
-                      >
-                        <p className="max-w-3xl pb-9 text-sm leading-relaxed text-muted sm:ml-24">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
-                </Container>
-              </div>
-            </li>
+                </h3>
+                {isOpen ? (
+                  <div className="grid grid-cols-[3rem_1fr_2rem] gap-4 pb-10 sm:grid-cols-[6rem_1fr_3rem]">
+                    <span />
+                    <p className="max-w-[70ch] text-[0.9375rem] leading-relaxed text-muted">
+                      {f.a}
+                    </p>
+                  </div>
+                ) : null}
+              </Container>
+            </div>
           );
         })}
-      </ul>
+      </div>
+
+      <Section pad="tight">
+        <Container>
+          <p className="text-[0.9375rem] text-muted">
+            Need more details? Ask us directly at{" "}
+            <a
+              href={`mailto:${contactEmail()}`}
+              className="font-bold text-foreground underline underline-offset-4 hover:text-accent-fg"
+            >
+              {contactEmail()}
+            </a>
+          </p>
+        </Container>
+      </Section>
     </>
   );
 }

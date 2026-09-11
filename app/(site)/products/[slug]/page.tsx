@@ -1,13 +1,20 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
-import {
-  isValidProductSlug,
-  labelForProductSlug,
-  products,
-} from "@/lib/navigation";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ComingSoon } from "@/components/layout/ComingSoon";
+import { isValidProductSlug, labelForProductSlug, products } from "@/lib/navigation";
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return products.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const title = labelForProductSlug(slug);
+  return title ? { title } : {};
 }
 
 export default async function ProductPage({
@@ -17,6 +24,5 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   if (!isValidProductSlug(slug)) notFound();
-  const title = labelForProductSlug(slug) ?? slug;
-  return <PlaceholderPage title={title} />;
+  return <ComingSoon />;
 }

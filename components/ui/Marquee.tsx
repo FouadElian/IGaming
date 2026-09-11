@@ -1,33 +1,33 @@
 import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
 
-type MarqueeProps = {
-  children: ReactNode;
-  speed?: number;
-  className?: string;
-  reverse?: boolean;
-  pauseOnHover?: boolean;
-};
-
+/**
+ * Continuous horizontal strip. Content is rendered twice and the track is
+ * translated -50%, so the loop is seamless. Hacksaw runs its operator logos
+ * this way: no cards, no borders, very generous gaps.
+ */
 export function Marquee({
   children,
-  speed = 40,
+  duration = 44,
   className,
-  reverse = false,
-  pauseOnHover = true,
-}: MarqueeProps) {
+}: {
+  children: ReactNode;
+  duration?: number;
+  className?: string;
+}) {
   return (
-    <div className={cn("group relative overflow-hidden mask-fade-x", className)}>
+    <div className={cn("mask-fade-x overflow-hidden", className)}>
       <div
-        className={cn(
-          "flex w-max animate-marquee gap-12",
-          reverse && "[animation-direction:reverse]",
-          pauseOnHover && "group-hover:[animation-play-state:paused]",
-        )}
-        style={{ ["--marquee-duration" as string]: `${speed}s` }}
+        className="animate-marquee flex w-max items-center"
+        style={{ ["--marquee-duration" as string]: `${duration}s` }}
       >
-        <div className="flex shrink-0 items-center gap-12">{children}</div>
-        <div className="flex shrink-0 items-center gap-12" aria-hidden>
+        <div className="flex shrink-0 items-center gap-5 pr-5">
+          {children}
+        </div>
+        <div
+          aria-hidden
+          className="flex shrink-0 items-center gap-5 pr-5"
+        >
           {children}
         </div>
       </div>

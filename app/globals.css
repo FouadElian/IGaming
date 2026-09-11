@@ -1,55 +1,63 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Tokens. Derived from DESIGN.md (SOFTSWISS capture, 2026-09-09).
-   Dark is the default canvas; `[data-tone="light"]` flips the same variable
-   names so every utility below (bg-background, text-foreground, border-border,
-   text-muted…) inverts for a whole section subtree without per-element work.
+   BRRR Games tokens — DESIGN.md (Hacksaw × SOFTSWISS blend, 2026-09-09).
+
+   Black is the canvas (SOFTSWISS); `[data-tone="paper"]` inverts a whole
+   subtree for the white bands cut into it. Violet carries SOFTSWISS's crimson
+   role — numerals, index numbers and the primary fill. Cyan keeps Hacksaw's
+   highlighter role and never fills anything.
 --------------------------------------------------------------------------- */
 
 :root,
-[data-tone="dark"] {
-  --background: #000000;
-  --background-soft: #000000;
+[data-tone="ink"] {
+  --background: #0b0b0f;
+  --background-soft: #131319;
   --foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.68);
-  --muted-strong: rgba(255, 255, 255, 0.82);
+  --muted: rgba(255, 255, 255, 0.62);
+  --muted-strong: rgba(255, 255, 255, 0.84);
+  --rule: rgba(255, 255, 255, 0.14);
+  --rule-strong: rgba(255, 255, 255, 0.26);
 
-  --surface: #000000;
-  --surface-2: #0a0a0a;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Secondary button pair inverts with the band. */
+  --btn-bg: #ffffff;
+  --btn-fg: #0b0b0f;
 
-  --grid-line: rgba(255, 255, 255, 0.05);
+  /* Acid lime is a light colour: it reads at 17:1 on ink but only 1.15:1 on
+     white, so the accent *foreground* has to flip with the band. */
+  --accent-fg: var(--accent);
 }
 
-[data-tone="light"] {
+[data-tone="paper"] {
   --background: #ffffff;
-  --background-soft: #f5f5f7;
-  --foreground: #000000;
-  --muted: rgba(0, 0, 0, 0.62);
-  --muted-strong: rgba(0, 0, 0, 0.78);
+  --background-soft: #f2f2f4;
+  --foreground: #0b0b0f;
+  --muted: rgba(11, 11, 15, 0.62);
+  --muted-strong: rgba(11, 11, 15, 0.84);
+  --rule: rgba(11, 11, 15, 0.12);
+  --rule-strong: rgba(11, 11, 15, 0.22);
 
-  --surface: #f5f5f7;
-  --surface-2: #ececef;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.16);
+  --btn-bg: #0b0b0f;
+  --btn-fg: #ffffff;
 
-  --grid-line: rgba(0, 0, 0, 0.05);
+  /* Deep olive keeps the accent family on white at 8.3:1. */
+  --accent-fg: var(--accent-on-paper);
 }
 
-/* Accent is tone-independent — violet reads on both black and white. */
 :root {
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-deep: #4c1d95;
-  --accent-2: #22d3ee;
+  --ink: #0b0b0f;
+  --ink-soft: #131319;
+  --paper: #ffffff;
+  --paper-soft: #f2f2f4;
 
-  /* The brand ribbon: indigo → violet → cyan. Occupies the role SOFTSWISS
-     gives its red → orange → yellow sweep. */
-  --brand-1: #4c1d95;
-  --brand-2: #7c3aed;
-  --brand-3: #22d3ee;
+  /* Acid lime. One accent does all the work the violet/cyan pair used to:
+     numerals, index numbers, the primary fill, the band and the marker. */
+  --accent: #d7ff3e;
+  --accent-hover: #c2ec1c;
+  --accent-deep: #1f2b06;
+  --accent-on-paper: #3d5600;
+  /* Anything sitting ON an accent fill. White on lime is 1.15:1 — never use it. */
+  --on-accent: #0b0b0f;
 
   --radius: 12px;
 }
@@ -60,73 +68,217 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-strong: var(--muted-strong);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-deep: var(--accent-deep);
-  --color-accent-2: var(--accent-2);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-on-accent: var(--on-accent);
+
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-fg: var(--btn-fg);
+
   --font-sans: var(--font-body-face);
   --font-display: var(--font-display-face);
+  --font-wide: var(--font-wide-face);
+
   --radius-card: var(--radius);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-  background: #000000;
+  background: #0b0b0f;
   color: #ffffff;
   font-family: var(--font-body-face), system-ui, sans-serif;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
-/* Display type is Light (300) at every size — see DESIGN.md typography. */
-@utility display {
-  font-family: var(--font-display-face), var(--font-body-face), system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+/* --- Wide voice (SOFTSWISS) -----------------------------------------------
+   Outfit at 200/300. Sentence case, light, wide, large. Used for hero and
+   statement lines. Never appears in the same block as the condensed voice.
+-------------------------------------------------------------------------- */
+
+@utility wide-hero {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
+  font-weight: 200;
+  font-size: clamp(3rem, 6.5vw, 6.5rem);
   line-height: 0.98;
+  letter-spacing: -0.02em;
 }
+
+@utility wide-xl {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+@utility wide-lg {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+@utility wide-md {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* --- Condensed voice (Hacksaw) -------------------------------------------
+   Anton, single weight, always uppercase.
+-------------------------------------------------------------------------- */
 
 @utility display-xl {
   font-family: var(--font-display-face), var(--font-body-face), system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  font-size: clamp(3rem, 7vw, 6.5rem);
-}
-
-@utility display-lg {
-  font-family: var(--font-display-face), var(--font-body-face), system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
-  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.88;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
 }
 
 @utility display-md {
   font-family: var(--font-display-face), var(--font-body-face), system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 
-@utility display-stat {
-  font-family: var(--font-display-face), var(--font-body-face), system-ui, sans-serif;
+/* --- Numbers (SOFTSWISS's crimson role, in acid lime) --------------------- */
+
+@utility stat-number {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
   font-weight: 300;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
   line-height: 1;
-  font-size: clamp(3rem, 5vw, 4.5rem);
-  color: var(--accent);
+  letter-spacing: -0.03em;
+  color: var(--accent-fg);
 }
+
+@utility index-number {
+  font-family: var(--font-wide-face), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent-fg);
+}
+
+@utility label-caps {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility dek {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* --- Signature marks ------------------------------------------------------ */
+
+/* Hacksaw's highlighter swipe, in acid lime. Sits behind the baseline rather
+   than boxing the text, so it reads as a marker stroke. Text on it is always
+   ink — black on lime is 17:1. */
+@utility marker-swipe {
+  display: inline;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 12%,
+    var(--accent) 12%,
+    var(--accent) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+  color: var(--on-accent);
+}
+
+/* Hacksaw's volumetric stage light. */
+@utility bg-hero-bloom {
+  background-image:
+    radial-gradient(
+      44% 52% at 50% 44%,
+      rgba(215, 255, 62, 0.28) 0%,
+      rgba(215, 255, 62, 0) 66%
+    ),
+    radial-gradient(
+      70% 60% at 16% 34%,
+      rgba(163, 209, 23, 0.18) 0%,
+      rgba(163, 209, 23, 0) 62%
+    ),
+    radial-gradient(
+      80% 70% at 86% 72%,
+      rgba(31, 43, 6, 0.9) 0%,
+      rgba(31, 43, 6, 0) 68%
+    );
+}
+
+@utility text-lit {
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff 46%,
+    #b9b9c4 78%,
+    #7e7e8c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hacksaw's full-bleed band, kept behind the deployment cards. */
+@utility bg-band-accent {
+  background-image: linear-gradient(
+    100deg,
+    #a3d117 0%,
+    var(--accent) 52%,
+    #eaff8a 100%
+  );
+}
+
+/* Stands in for SOFTSWISS's chrome/crimson washes on the close panel and the
+   "why choose" artwork. Lime is light, so anything on this wash is ink. */
+@utility bg-wash-accent {
+  background-image:
+    radial-gradient(
+      60% 90% at 18% 20%,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    linear-gradient(118deg, #9fd117 0%, var(--accent) 48%, #f0ffa6 100%);
+}
+
+/* --- Motion --------------------------------------------------------------- */
 
 @keyframes marquee-x {
   from {
@@ -137,110 +289,84 @@ body {
   }
 }
 
-@keyframes float-y {
+@keyframes bloom-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-2.5%, 2%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes nudge-y {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -14px, 0);
-  }
-}
-
-@keyframes drift-brand {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(-3%, 2%, 0) rotate(4deg);
-  }
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
+    transform: translate3d(0, 8px, 0);
   }
 }
 
 @utility animate-marquee {
-  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+  animation: marquee-x var(--marquee-duration, 44s) linear infinite;
 }
 
-@utility animate-float {
-  animation: float-y 7s ease-in-out infinite;
+@utility animate-bloom {
+  animation: bloom-drift 18s ease-in-out infinite;
 }
 
-@utility animate-drift {
-  animation: drift-brand 22s ease-in-out infinite;
-}
-
-@utility animate-spin-slow {
-  animation: spin-slow 28s linear infinite;
-}
-
-/* The indigo → violet → cyan ribbon that carries the color on the site. */
-@utility bg-brand-sweep {
-  background-image:
-    radial-gradient(
-      70% 90% at 78% 18%,
-      var(--brand-3) 0%,
-      rgba(34, 211, 238, 0) 55%
-    ),
-    radial-gradient(
-      80% 100% at 60% 45%,
-      var(--brand-2) 0%,
-      rgba(124, 58, 237, 0) 60%
-    ),
-    radial-gradient(
-      95% 120% at 42% 78%,
-      var(--brand-1) 0%,
-      rgba(76, 29, 149, 0) 65%
-    );
-}
-
-/* Fill a product card takes on hover — the state the source shows in amber. */
-@utility bg-card-lit {
-  background-image:
-    radial-gradient(120% 100% at 12% 12%, rgba(34, 211, 238, 0.35) 0%, rgba(34, 211, 238, 0) 55%),
-    linear-gradient(155deg, #5b21b6 0%, #3b1477 45%, #1b0a3d 100%);
-}
-
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility bg-noise {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+@utility animate-nudge {
+  animation: nudge-y 2.6s ease-in-out infinite;
 }
 
 @utility mask-fade-x {
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 12%,
-    #000 88%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 12%,
-    #000 88%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
 }
 
+/* Horizontal card rail — SOFTSWISS's news carousel. */
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+@utility rail-item {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }

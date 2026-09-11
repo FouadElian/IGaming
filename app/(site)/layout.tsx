@@ -7,7 +7,13 @@ export default function SiteLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div data-tone="dark" className="flex min-h-screen flex-col bg-background text-foreground">
+    // Black is the canvas (DESIGN.md); white bands are opted into per section.
+    // The header floats over the hero and solidifies on scroll, so `main`
+    // carries no top padding.
+    <div
+      data-tone="ink"
+      className="flex min-h-screen flex-col bg-background text-foreground"
+    >
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

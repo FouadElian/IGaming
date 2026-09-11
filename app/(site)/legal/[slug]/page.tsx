@@ -1,13 +1,20 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
-import {
-  isValidLegalSlug,
-  labelForLegalSlug,
-  legalLinks,
-} from "@/lib/navigation";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ComingSoon } from "@/components/layout/ComingSoon";
+import { isValidLegalSlug, labelForLegalSlug, legalLinks } from "@/lib/navigation";
 
 export function generateStaticParams() {
-  return legalLinks.map((l) => ({ slug: l.slug }));
+  return legalLinks.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const title = labelForLegalSlug(slug);
+  return title ? { title } : {};
 }
 
 export default async function LegalPage({
@@ -17,6 +24,5 @@ export default async function LegalPage({
 }) {
   const { slug } = await params;
   if (!isValidLegalSlug(slug)) notFound();
-  const title = labelForLegalSlug(slug) ?? slug;
-  return <PlaceholderPage title={title} />;
+  return <ComingSoon />;
 }

@@ -4,11 +4,33 @@ export function contactEmail(): string {
   return process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@brrrgames.com";
 }
 
+export type NavLink = {
+  label: string;
+  href: string;
+};
+
 export type NavLeaf = {
   label: string;
   slug: string;
 };
 
+export const gamesNav: NavLink[] = [
+  { label: "All", href: "/games" },
+  { label: "Slots", href: "/games?cat=slots" },
+  { label: "Instant win games", href: "/games?cat=instant-win" },
+  { label: "Scratchcards", href: "/games?cat=scratchcards" },
+];
+
+export const mainNav: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "News", href: "/news" },
+  { label: "Contact", href: "/contact" },
+  { label: "Studio", href: "/studio" },
+  { label: "Partners", href: "/partners" },
+  { label: "Careers", href: "/careers" },
+];
+
+/** Kept for leftover routes that are no longer in the primary nav. */
 export const products: NavLeaf[] = [
   { label: "Online Casino", slug: "online-casino" },
   { label: "Sportsbook", slug: "sportsbook" },
@@ -41,14 +63,6 @@ export const company: NavLeaf[] = [
   { label: "Careers", slug: "careers" },
 ];
 
-export const footerMenuLinks = [
-  { label: "Partners", href: "/partners/partners" },
-  { label: "Providers", href: "/partners/game-providers" },
-  { label: "Demo", href: "/demo" },
-  { label: "Blog", href: "/company/blog" },
-  { label: "Contact Us", href: "/contact" },
-] as const;
-
 export const legalLinks = [
   { label: "Terms and Conditions", slug: "terms-and-conditions" },
   { label: "Privacy Policy", slug: "privacy-policy" },
@@ -67,6 +81,10 @@ export const socialLinks = [
   { label: "YouTube", href: "#", icon: "youtube" as const },
 ] as const;
 
+export function legalHref(slug: string): string {
+  return `/legal/${slug}`;
+}
+
 export function productHref(slug: string): string {
   return `/products/${slug}`;
 }
@@ -81,10 +99,6 @@ export function partnerHref(slug: string): string {
 
 export function companyHref(slug: string): string {
   return `/company/${slug}`;
-}
-
-export function legalHref(slug: string): string {
-  return `/legal/${slug}`;
 }
 
 const productSlugs = new Set<string>(products.map((p) => p.slug));

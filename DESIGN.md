@@ -1,159 +1,178 @@
-# DESIGN.md: SOFTSWISS
+# DESIGN.md: BRRR Games — Hacksaw × SOFTSWISS
 
 ## Source
-- URL: https://www.softswiss.com/
+- [Hacksaw Gaming](https://www.hacksawgaming.com/) — cinema, condensed display, the colour-band signature
+- [SOFTSWISS](https://www.softswiss.com/) — canvas, structure, component anatomy, the accent-numeral system
+- [Platipus](https://platipusgaming.com/en) — consulted only, nothing shipped from it
 - Capture date: 2026-09-09
-- Evidence: Firecrawl `branding` + `images` scrape (`.firecrawl/softswiss-branding.json`), full-page screenshot at 1920×17032 (`.firecrawl/softswiss-screenshot.png`), page markdown for section order and copy rhythm.
-- Note: colors, radii and component values below are **observed** from the branding payload and by sampling pixels out of the screenshot. Type scale, spacing rhythm and motion are **inferred** — the scrape reports rendered sizes from an oversized viewport, so they were normalised by hand.
+- Evidence: Firecrawl `branding` + `images` (`.firecrawl/{hacksaw,softswiss,platipus}-branding.json`), full-page screenshots (`.firecrawl/{hacksaw,softswiss,platipus}-screenshot.png`), Hacksaw viewport crops, SOFTSWISS page markdown (`.firecrawl/softswiss-page.md`, 69 images catalogued).
+- Note: a **synthesized** language for BRRR Games. Ship none of these studios' logos, game art, 3D renders, characters, award marks, licence seals, trademarks or copy.
 
-## Reference Screenshot
+## Reference Screenshots
+
 ![Full-page screenshot of SOFTSWISS](./.firecrawl/softswiss-screenshot.png)
 
-Use this screenshot as the visual source of truth for layout, hierarchy, density, and feel. Tokens below describe the same page in machine-readable form.
+![Full-page screenshot of Hacksaw Gaming](./.firecrawl/hacksaw-screenshot.png)
+
+SOFTSWISS is the source of truth for **canvas, section structure and component anatomy**. Hacksaw is the source of truth for **hero cinema, display weight and the colour band**.
 
 ## Design Summary
 
-A high-contrast B2B technology site built on **hard black/white banding**. Sections do not blend — a pure `#000000` section ends and a pure `#FFFFFF` section begins on a straight horizontal edge, and the type inverts with it. Everything else is restrained: one crimson accent (`#E80037`), hairline borders, small radii, no shadows, no glassmorphism, no gradient text.
+Two B2B iGaming sites that agree on almost nothing.
 
-The signature move is **oversized, light-weight headings**. Display type is set in a wide geometric grotesque at Light (300), 64–110px, tracking slightly negative, leading ~0.95 — big but quiet. Body copy stays small (15–16px) and sits in a narrow right-hand column beside the giant heading, producing a deliberate scale jump rather than a stepped hierarchy.
+**Hacksaw** is cinema-then-catalogue: one black hero at full viewport, then pure white forever, black-on-white, heavy condensed uppercase display, 4px radius, black buttons, hairlines instead of cards. Colour appears three times on the whole page.
 
-Color is used almost exclusively for **numbers and CTAs**: stat figures, FAQ index numbers and the primary button are crimson; everything else is black or white. Photographic/3D content — glassy red-orange render objects and a red→orange→yellow ribbon gradient — carries all the warmth, against otherwise monochrome chrome.
+**SOFTSWISS** is the inverse: black almost throughout with white bands cut in, a **light wide sentence-case grotesque** at ~110px, 12.6px radius, crimson `#E80037` doing constant work as numerals (`17+`, `90+`, `+1`, `800+`, `01`–`07`), split headings on every single section, cards carrying a `+` expand affordance, and an FAQ whose open row inverts from black to white.
 
-Tone: professional, medium energy, B2B iGaming. Confident and factual, not playful.
+**The blend is even, with two display voices.** SOFTSWISS supplies the canvas, the 12px radius, the section grammar and every component anatomy. Hacksaw supplies the lit-letterform hero, the black condensed caps used for section headings, the marker swipe, and the full-bleed colour band. Crimson's *role* transfers wholesale onto BRRR violet; cyan keeps Hacksaw's highlighter job.
+
+Tone: confident, numeric, technical. Sentence case states, uppercase declares.
 
 ## Design Tokens
 
 ### Colors
 
-| Role | Value | Notes |
+| Role | Value | Source |
 |---|---|---|
-| `--bg` | `#000000` | Observed. Primary canvas; hero, products, partners, compliance, FAQ-dark rows, footer. |
-| `--fg` | `#FFFFFF` | Observed. Text on dark. |
-| `--surface` | `#000000` | Observed. Dark cards are pure black; only the hairline border separates them. |
-| `--border` | `rgba(255,255,255,0.12)` | Inferred from hairline card outlines on black. |
-| `--muted` | `rgba(255,255,255,0.68)` | Inferred. Body copy on dark. |
-| `--band-light-bg` | `#FFFFFF` | Observed. Alternating light sections (Deployment Options, Why Choose, FAQ open rows, CTA). |
-| `--band-light-fg` | `#000000` | Observed. |
-| `--band-light-surface` | `#F5F5F7` | Observed. Cards inside light sections. |
-| `--band-light-border` | `rgba(0,0,0,0.08)` | Inferred. |
-| `--band-light-muted` | `rgba(0,0,0,0.62)` | Inferred. |
-| `--accent` | `#E80037` | Observed (branding payload + button + stat figures). Primary CTA, stat numerals, FAQ numbers, icon strokes. |
-| `--accent-hover` | `#C0122A` | Observed as the pressed/darker tone in button anti-aliasing. |
-| `--accent-2` | `#26D76D` | Observed (`branding.colors.link`). Rare — inline link / positive state only. |
-| Hero gradient | `#E80037` → `#FD9E3E` → `#FFD24A` | Sampled from the hero ribbon. Red → orange → warm yellow, sweeping diagonally. |
+| `--ink` | `#0B0B0F` | Observed. SOFTSWISS `background: #000000`, nudged off pure black so blooms have room. **The default canvas.** |
+| `--ink-soft` | `#131319` | Inferred. Card fills on black. |
+| `--paper` | `#FFFFFF` | Observed (both sites). The inverted bands. |
+| `--paper-soft` | `#F2F2F4` | Observed. SOFTSWISS Deployment-Options card fill. |
+| `--muted-on-ink` | `rgba(255,255,255,0.62)` | Inferred. |
+| `--muted-on-paper` | `rgba(11,11,15,0.62)` | Inferred. |
+| `--rule-on-ink` | `rgba(255,255,255,0.14)` | Observed — card hairlines, FAQ row dividers, the Compliance column split. |
+| `--rule-on-paper` | `rgba(11,11,15,0.12)` | Observed (Hacksaw). |
+| `--violet` | `#7C3AED` | BRRR house colour. **Takes SOFTSWISS's crimson role in full**: stat numerals, `01`–`0N` index, `+N` prefixes, primary button fill, icon strokes. |
+| `--violet-hover` | `#6D28D9` | BRRR house colour. |
+| `--violet-deep` | `#4C1D95` | BRRR house colour. Band and bloom base. |
+| `--cyan` | `#22D3EE` | BRRR house colour. Keeps Hacksaw's yellow-highlighter role: marker swipe, active nav, focus rings. |
+| Hero bloom | `#4C1D95` → `#7C3AED` → `#22D3EE` | Inferred. Hacksaw's volumetric stage light. |
+| Close-panel wash | `#4C1D95` → `#7C3AED` → `#C026D3` | Inferred. Stands in for SOFTSWISS's chrome/crimson "Get in Touch" artwork. |
+| SOFTSWISS crimson | `#E80037` | Observed (`primary`/`accent`). Documented only — **do not ship**. |
+| SOFTSWISS green | `#26D76D` | Observed (`link`). Documented only — **do not ship**. |
+| Hacksaw green / orange | `#4AAF6C` / `#F4760F` | Observed. Documented only — **do not ship**. |
 
 Rules:
-- Never tint the black. Dark surfaces are `#000000`, not near-black.
-- Crimson is for CTA, numerals and small icon accents. Do not use it for body text or large fills.
-- Grayscale everything in logo walls (partners, compliance, tech partners) — it is a monochrome logo grid on black.
+- Black is the canvas; white bands are deliberate interruptions, not the default.
+- **Violet is now a fill.** This is the one rule the blend overturns — SOFTSWISS fills its primary CTA with the accent, so we do too. Hacksaw's black/white button pair survives as the secondary.
+- Every number on the page is violet. Numbers are the accent's main job.
+- Cyan never fills anything. Marker, active state, focus ring.
 
 ### Typography
 
-Site fonts are proprietary: **Onweer Var** (display/headings) and **TT Turns** (body). Recommended open substitutes:
+Observed: Hacksaw runs **Staatliches + Roboto Condensed**; SOFTSWISS runs **Onweer Var** (display) **+ TT Turns Trial** (body) at `h1: 110px`. Both are licensed faces, so all three shipping faces are open substitutes.
 
-- Display: **Outfit** — wide geometric grotesque, monoline, straight-tail `y`, near-identical to Onweer at Light.
-- Body: **Hanken Grotesk** — neutral humanist grotesque, matches TT Turns' proportions.
-- Fallback stack: `Outfit, "Hanken Grotesk", system-ui, sans-serif`.
+| Voice | Face | Job |
+|---|---|---|
+| **Wide** (SOFTSWISS) | **Outfit** 200/300/400 | Hero and statement lines. Sentence case, light, wide, large. |
+| **Condensed** (Hacksaw) | **Anton** 400 | Section headings. Uppercase, black weight, single weight only. |
+| **Body** (Hacksaw) | **Roboto Condensed** 400/500/700 | Body copy, labels, nav, buttons. |
 
-Weights: display **300** only (this is essential — headings are never bold). Body 400, with 500 for labels and buttons.
+The two display voices never appear in the same block. A section is either *stated* (wide, sentence case) or *declared* (condensed, caps) — never both.
 
-Scale (inferred, normalised to a 1440px viewport):
+Scale:
 
-| Token | Size | Leading | Tracking | Weight |
-|---|---|---|---|---|
-| `display-xl` (hero h1) | `clamp(3rem, 7vw, 6.5rem)` | 0.95 | -0.02em | 300 |
-| `display-lg` (section h2) | `clamp(2.5rem, 5.2vw, 4.5rem)` | 0.98 | -0.02em | 300 |
-| `display-md` (card title) | `clamp(1.5rem, 2.2vw, 2rem)` | 1.1 | -0.01em | 300 |
-| `stat` | `clamp(3rem, 5vw, 4.5rem)` | 1 | -0.02em | 300, `--accent` |
-| `body-lg` (section intro) | `1rem` | 1.55 | 0 | 400 |
-| `body` | `0.9375rem` | 1.6 | 0 | 400 |
-| `label` / button | `0.8125rem` | 1.2 | 0 | 500 |
-| `meta` (dates, bylines) | `0.75rem` | 1.4 | 0 | 400, muted |
-
-Casing: **sentence case everywhere.** No uppercase eyebrows, no wide letter-spacing. The only uppercase is the wordmark itself.
+| Token | Face | Size | Leading | Tracking | Case |
+|---|---|---|---|---|---|
+| `wide-hero` | Outfit 200 | `clamp(3rem, 6.5vw, 6.5rem)` | 0.98 | `-0.02em` | sentence |
+| `wide-xl` | Outfit 300 | `clamp(2.5rem, 5vw, 4.5rem)` | 1.02 | `-0.02em` | sentence |
+| `wide-lg` | Outfit 300 | `clamp(1.75rem, 2.6vw, 2.5rem)` | 1.1 | `-0.01em` | sentence |
+| `display-xl` | Anton | `clamp(2.75rem, 6vw, 5rem)` | 0.88 | `0.005em` | upper |
+| `display-md` | Anton | `clamp(1.5rem, 2.2vw, 2.25rem)` | 0.95 | `0.01em` | upper |
+| `stat` | Outfit 300 | `clamp(2.75rem, 5vw, 4.5rem)` | 1 | `-0.03em` | —, violet |
+| `index` | Outfit 300 | `1.5rem` | 1 | 0 | —, violet |
+| `dek` | Roboto Condensed | `1.0625rem` | 1.55 | 0 | sentence |
+| `label` | Roboto Condensed 700 | `0.8125rem` | 1.2 | `0.06em` | upper |
 
 ### Spacing And Layout
 
-- Base unit: `10px` (observed, `branding.spacing.baseUnit`). Practical scale: 10 / 20 / 30 / 40 / 60 / 80 / 120.
-- Container: `max-width: 1360px`, gutters `24px` mobile / `40px` desktop.
-- Section rhythm: `120px` vertical padding desktop, `72px` mobile. Bands butt directly against each other with no divider.
-- Grid gaps: `20px` between cards.
-- Radius: cards and buttons `12px` (observed `12.5992px`). Inputs `0px` — inputs are a bare bottom-rule, transparent background, no box.
-- Borders: 1px hairline only.
-- Shadows: **none** (`branding.components.*.shadow: "none"`). Depth comes from the black/white band contrast, not elevation.
+- Base unit `10px` (SOFTSWISS `baseUnit: 10`); Hacksaw's `4px` survives only in hairline offsets.
+- **Radius `12px`** (SOFTSWISS buttons measure `12.5992px`). Newsletter and inline fields are `0px` with a bottom rule only — observed on the SOFTSWISS subscribe bar.
+- Container `max-width: 1400px`, gutters `20px` / `40px`.
+- Section rhythm `120px` desktop / `72px` mobile. Bands butt with no gap.
+- Grid gap `20px`.
+- **No shadows.** Depth is band inversion, hairline borders and the two gradient washes.
+- Cards on black are `--ink-soft` with a `--rule-on-ink` hairline; cards on white are `--paper-soft` with no border.
 
 ## Components
 
-**Primary button** — bg `#E80037`, text `#FFFFFF`, radius `12px`, padding `10px 20px`, 13px/500. No shadow, no icon by default. Hover: darken to `#C0122A`.
+**Split heading** — SOFTSWISS's universal section opener and the backbone of the page: heading left (roughly 5 of 12 columns), one 3–4 line paragraph right (6 of 12, offset). Applies to *every* section. The heading is wide-and-sentence-case or condensed-caps depending on the section's voice. Hacksaw's centered heading + centered dek is **retired**.
 
-**Secondary button** — bg `#FFFFFF`, text `#000000`, same geometry. On light bands, invert to black-on-white or add a hairline black border.
+**Stat row** — 4 columns, left-aligned, on black. Violet `stat` numeral (`+250`), a 2-line label under it in 15px muted. No dividers between columns; one hairline under the row.
 
-**Card (dark)** — bg `#000000`, 1px `rgba(255,255,255,0.12)` border, radius `12px`, padding `28px`. Layout: large light title top-left, award badge top-right, a 3D render object centered/left, a 2–3 line description bottom-right, and a **`+` glyph pinned bottom-left** as the expand affordance. That `+` is a recurring signature — reuse it on every expandable card.
+**Primary button** — violet fill, white text, radius 12px, `13px/700/uppercase/0.06em`, padding `14px 28px`. Hover `--violet-hover`.
 
-**Card (light)** — bg `#F5F5F7`, no visible border, radius `12px`. Image bleeds to the left edge of the card; title sits right of it.
+**Secondary button** — white fill, ink text (both sites agree). Used on dark bands and over art.
 
-**Stat block** — crimson numeral at `stat` size, 2-line white/black label beneath at 15px. Laid out 4-up on a bare band with no card, no border, generous column gaps.
+**Product card** — black card, hairline border, radius 12px. Title top-left in `wide-lg`. An award pill top-right. A generated 3D-ish object centred. Description bottom-right in 15px. A **`+` glyph bottom-left** — SOFTSWISS's expand affordance, and the single most repeated detail on their page. Grid 2×2.
 
-**Section header** — two-column: giant `display-lg` heading on the left (usually wrapping to 2 lines), a 2–3 sentence 16px paragraph on the right at roughly half width. Never centered.
+**Deployment card** — white band. `--paper-soft` fill, radius 12px, art bleeding off the left edge, title right, `+` bottom-left. Grid 2×2. **A full-bleed violet band runs behind this row** — Hacksaw's signature move, preserved inside a SOFTSWISS-structured section.
 
-**Logo wall** — two offset marquee rows of black cards with hairline borders, logos rendered white/grayscale, cards `~180×72px`, radius `12px`.
+**Icon row** ("Why choose") — violet line icon, `wide-lg` title, 15px body, generous stack of four. Sits right of a heading + button on a gradient wash.
 
-**Compliance grid** — strict 4×3 table of cells divided by hairline borders (not separate cards), grayscale logo centered in each cell.
+**Partner tile** — bordered rounded tile on black holding a wordmark. Marqueed continuously (Hacksaw's motion, SOFTSWISS's tile).
 
-**FAQ accordion** — full-bleed rows. Closed rows are black, the open row is white with black text. Left gutter carries a crimson two-digit index (`01`, `02`), question at `display-md` in the center column, chevron right. Row divider is the band edge itself.
+**Seal grid** — compliance marks on black in a 4-up grid, split down the middle by a vertical hairline. Generic seals only.
 
-**Tabbed section header** — inactive tab in gray, active tab in white with a 2px white underline (see "News / Knowledge Base").
+**News carousel** — a tabbed heading (active tab underlined, inactive muted), then horizontally scrolling cards: 16:10 art, title, date + author in 12px. A white "All news" button left, circular prev/next right. Card titles take the **cyan marker swipe** on hover.
 
-**Newsletter strip** — a bordered black card containing a crimson `@` icon, heading + description on the left, a bare underline-only email input in the center, and a disabled-until-valid subscribe button on the right.
+**Newsletter bar** — bordered rounded panel, violet `@` glyph, heading + dek left, a **bare underline input** and submit right, "No spam. We promise." under it.
 
-**Footer** — black, wordmark + email top row, six social buttons as wide hairline pills, four link columns (Products / Solutions / Company / Resources) with 13px muted links, a bordered tech-partner logo strip, then a two-column legal paragraph and copyright.
+**FAQ** — numbered rows. Violet `01`–`0N` index, `wide-lg` question, chevron right. Rows are black and separated by hairlines; **the open row inverts to white**. This is SOFTSWISS's most distinctive component — keep the inversion.
+
+**Close panel ("Get in touch")** — full-bleed violet-to-magenta wash, `wide-xl` heading, two-line dek, one button. Replaces Hacksaw's illustrated program band as the page's final statement.
+
+**Footer** — black. Wordmark + email row, social marks in bordered pill tiles, four link columns under `wide-lg` headings, a bordered tech-partner strip, then legal.
+
+**Nav** — transparent over the hero, solid `--ink` on scroll. 76px. Uppercase 13px labels, dropdown carets, cyan active. Violet "Contact us" button right.
 
 ## Page Patterns
 
-Section order on the homepage:
+Homepage order:
 
-1. Hero (black, full-bleed diagonal red/orange gradient render on the right, h1 + 2-line sub + one white secondary button)
-2. Stats, 4-up (black)
-3. Products, 2×2 card grid + a featured "+1 Partner Product" wide card (black)
-4. Deployment Options, 2×2 light cards (**white band**)
-5. Partners & Clients logo marquee (black)
-6. Why Choose Us — art left, 4 icon+title+body rows right (**white band**)
-7. Compliance logo grid (black)
-8. News / Knowledge Base tabs + horizontal card carousel + newsletter strip (black)
-9. FAQ numbered accordion (black rows, white open row)
-10. Get in Touch CTA over the gradient render (**white band**)
-11. Footer (black)
+1. **Hero** — black. SOFTSWISS's split layout (wide light headline, dek, two buttons, left) carrying Hacksaw's lit letterform and chevron on the right.
+2. **Stats** — black, 4-up, violet numerals
+3. **Our products** — black, split heading, 2×2 `+` cards
+4. **Deployment options** — white, split heading, 2×2 cards over the full-bleed violet band
+5. **Partners & clients** — black, `+N` violet numeral in the heading, bordered tile marquee
+6. **Why choose** — white, gradient wash, heading + button left, 4 icon rows right
+7. **Compliance** — black, split heading, seal grid with centre hairline
+8. **News** — black, tabbed heading, card carousel
+9. **Newsletter** — black, bordered bar
+10. **FAQ** — numbered rows, open row inverts to white
+11. **Get in touch** — full-bleed violet wash
+12. **Footer** — black
 
-Responsive: two-column section headers stack to one column; 2×2 card grids collapse to a single column; the hero render moves below the copy and switches to a mobile-cropped asset. Band alternation is preserved at every breakpoint.
+Inner pages: black hero band with the title in `wide-hero`, then the same rhythm.
+
+Responsive: split headings stack, heading first. 2×2 grids → 1-up. Stat row 4 → 2 → 1. Carousel keeps overflow-scroll. The violet band grows to cover the stacked cards.
 
 ## Content Style
 
-- Headings are short noun phrases in sentence case: "Our Products", "Deployment Options", "Compliance", "Get in Touch".
-- Every claim carries a number: "99.99% product uptime", "40,000+ casino games", "169% avg GGR growth", "800+ Partners & Clients". Prefer a measured figure over an adjective.
-- Section intros are 2–3 sentences, ~30 words, explaining scope rather than selling.
-- CTA wording is plain and low-pressure: "Contact Us", "Learn More", "Request a Demo", "About Us", "All News".
-- Card descriptions are exactly 2–3 lines and lead with the verb: "Unlocks 40,000+ casino games via a single API integration…", "Powers 300+ highly concurrent global brands…".
+- Section headings are 1–3 words. Wide voice is sentence case (`Our products`, `Deployment options`, `Get in touch`); condensed voice is uppercase (`WHAT WE DO`).
+- **Lead with the number, colour it violet**: `+250 games`, `800+ partners`, `01`. SOFTSWISS puts a number in almost every heading — copy that habit.
+- Deks are 2–4 lines, left-aligned in the right column. Never centered.
+- CTAs short and imperative: `Request a demo`, `Contact us`, `All news`, `About us`.
+- News carries `Sep 9, 2026` plus an author name.
 
 ## Motion And Interaction
 
-Observable/inferred: understated. Cards reveal on scroll with a short fade+rise; the logo wall auto-scrolls in two directions; the news row is a manual carousel with circular prev/next controls; the FAQ expands with a height transition. Hover states are color-only (border brightens, button darkens) — no lift, no scale, no glow. Transitions ~200–300ms, ease-out.
+Hero bloom drifts; the letterform is static. Cards lift nothing — border and fill shift only. `+` rotates 45° on expand. FAQ rows invert with a 200ms fill transition. Carousel scrolls with snap. Marquee continuous. Section reveal is a single 16px fade-rise. `200–300ms ease-out`, all gated on `prefers-reduced-motion`.
 
 ## Agent Build Instructions
 
-1. Set the canvas to `#000000` / `#FFFFFF` and build a `Section` primitive with a `tone="dark" | "light"` prop. Compose the page by alternating tones — this alone produces most of the look.
-2. Load Outfit 300/400 as the display face and Hanken Grotesk 400/500 as body. **Set every heading to weight 300** and scale them up aggressively; do not fall back to semibold.
-3. Kill all decoration inherited from other systems: no shadows, no blurred glows, no gradient text, no glass panels, no uppercase tracked eyebrows. Depth is banding + hairlines only.
-4. Buttons: 12px radius rectangles, 13px/500 text, crimson primary / white secondary. Not pills.
-5. Use crimson only on: primary buttons, stat numerals, FAQ index numbers, small icon strokes.
-6. Section headers: giant left heading + small right paragraph, two columns, left-aligned.
-7. Cards: 12px radius, hairline border, black (or `#F5F5F7` on light bands), `+` glyph bottom-left on anything expandable.
-8. Logo walls and certification grids are grayscale on black.
-9. Write copy with numbers in it, in sentence case, and keep CTAs to two plain words.
-
-Do not reuse SOFTSWISS logos, brand assets, screenshots, or copy — this document describes a visual language, and grants no rights to their trademarks or content.
+1. **Black is the default canvas.** `Section tone="ink"` is the default; white bands are opt-in.
+2. Load **Outfit** (200/300/400), **Anton** (400) and **Roboto Condensed** (400/500/700). Never mix the two display voices inside one block.
+3. Radius `12px`. Inline fields are underline-only.
+4. **Every section opens with a split heading** — heading left, paragraph right. No centered headings.
+5. Violet fills primary buttons and colours every numeral and index. Cyan marks and highlights, never fills.
+6. Keep the `+` affordance bottom-left on every card. It is the page's connective tissue.
+7. The FAQ's open row must invert to white.
+8. Preserve two Hacksaw signatures exactly: the lit-letterform hero, and the full-bleed violet band behind the deployment cards.
+9. Generate all product artwork and seals. Ship no third-party marks.
 
 ## Rerun Inputs
 workflow: firecrawl-website-design-clone
-source_url: https://www.softswiss.com/
+source_url: https://www.softswiss.com/ + https://www.hacksawgaming.com/
 target_stack: Next.js 16 (App Router) + Tailwind CSS v4 + framer-motion
 output: DESIGN.md

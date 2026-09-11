@@ -1,186 +1,154 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Section, PlusMark } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { RevealItem, RevealStagger } from "@/components/ui/Reveal";
-import { AwardBadge } from "@/components/ui/AwardBadge";
-import { ProductGlyph, type GlyphShape } from "@/components/ui/ProductGlyph";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
+import { SplitHeading, HeadingNumber } from "@/components/ui/SectionHeading";
+import { CoverImage } from "@/components/ui/CoverImage";
+import { PlusMark } from "@/components/ui/PlusMark";
+import { objectSrc } from "@/lib/media";
 import { productHref, products } from "@/lib/navigation";
 
-type ProductArt = {
-  shape: GlyphShape;
-  blurb: string;
-  bullets: string[];
+/**
+ * SOFTSWISS's product card: title top-left, award pill top-right, a rendered
+ * object filling the body, and the `+` affordance bottom-left. The blurb sits
+ * directly under the title, left-aligned — SOFTSWISS right-aligns theirs, but
+ * at this measure ragged-right reads as an accident rather than a decision.
+ */
+const blurbs: Record<string, string> = {
+  "online-casino":
+    "Powers 300+ highly concurrent global brands, lifting ARPU by 32% through gamification.",
+  sportsbook:
+    "Delivers an average 71.64% annual GGR growth across high-scale iGaming operators.",
+  "game-aggregator":
+    "Unlocks 40,000+ casino games via a single API integration and drives 169% avg GGR growth.",
+  "crypto-casino":
+    "Settles in 40+ tokens with automated treasury, hedging and on-chain reporting.",
+  "affiliate-system":
+    "Connects with an affiliate network of 400k+ accounts — no upfront fees required.",
 };
 
-// Blurb is the resting state; bullets replace it on hover — the two-state card
-// the source shows (see DESIGN.md → Components → Card (dark)).
-const art: Record<string, ProductArt> = {
-  "online-casino": {
-    shape: "disc",
-    blurb:
-      "Powers 300+ highly concurrent global brands, lifting ARPU by 32% through gamification.",
-    bullets: [
-      "300+ concurrent global brands",
-      "Bonus engine, missions, tournaments",
-      "Gamification: +32% ARPU",
-    ],
-  },
-  sportsbook: {
-    shape: "sphere",
-    blurb:
-      "Delivers pre-match and in-play odds across 60+ sports with trader tooling and risk controls.",
-    bullets: [
-      "60+ sports, pre-match and in-play",
-      "Trader console and risk engine",
-      "Average 71% annual GGR growth",
-    ],
-  },
-  "crypto-casino": {
-    shape: "coin",
-    blurb:
-      "Settles native crypto wallets and on-chain payouts across 40+ tokens, provably fair.",
-    bullets: [
-      "40+ tokens, native wallets",
-      "On-chain payouts and settlement",
-      "Provably-fair game integrations",
-    ],
-  },
-  "affiliate-system": {
-    shape: "orb",
-    blurb:
-      "Connects an affiliate network of 400k+ accounts — no upfront fees required.",
-    bullets: [
-      "400k+ affiliate accounts",
-      "Tracking, payouts, partner reporting",
-      "White-labelled under your brand",
-    ],
-  },
-  "agent-system": {
-    shape: "cube",
-    blurb:
-      "Runs multi-tier agent hierarchies, balances and commissions for retail-first markets.",
-    bullets: [
-      "Unlimited agent tiers",
-      "Balances, credit lines, commissions",
-      "Built for retail and emerging markets",
-    ],
-  },
-  "game-aggregator": {
-    shape: "prism",
-    blurb:
-      "Unlocks 12,000+ casino games via a single API integration and drives 169% avg GGR growth.",
-    bullets: [
-      "300+ game providers",
-      "RNG, live dealer, casual games, and more",
-      "Tournament tool: +22% of daily bets",
-    ],
-  },
-  "telegram-casino": {
-    shape: "cube",
-    blurb:
-      "Launches a fully featured casino inside Telegram in days, sharing one wallet and one identity.",
-    bullets: [
-      "Live in days, not quarters",
-      "One wallet across web and Telegram",
-      "Native mini-app payments",
-    ],
-  },
-  "sweepstakes-casino": {
-    shape: "coin",
-    blurb:
-      "Operates a compliant dual-currency sweepstakes model, US-ready from day one.",
-    bullets: [
-      "Dual-currency sweepstakes mechanics",
-      "US-ready compliance workflows",
-      "Prize redemption and tax reporting",
-    ],
-  },
+const awards: Record<string, string> = {
+  "online-casino": "12+ awards",
+  sportsbook: "8+ awards",
+  "game-aggregator": "15+ awards",
+  "crypto-casino": "6+ awards",
+  "affiliate-system": "10+ awards",
 };
+
+const featured = [
+  "online-casino",
+  "sportsbook",
+  "game-aggregator",
+  "crypto-casino",
+];
 
 export function ProductsGrid() {
-  return (
-    <Section tone="dark">
-      <Container>
-        <SectionHeading
-          title="Our Products"
-          description="Multi-vertical products tailored for high-load operations that can run independently or as one modular ecosystem."
-        />
+  const cards = featured
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is (typeof products)[number] => Boolean(p));
+  const partner = products.find((p) => p.slug === "affiliate-system");
 
-        <RevealStagger
-          as="ul"
-          stagger={0.05}
-          className="mt-14 grid gap-5 sm:grid-cols-2"
-        >
-          {products.map((p) => (
-            <RevealItem as="li" key={p.slug}>
+  return (
+    <Section>
+      <Container>
+        <Reveal>
+          <SplitHeading
+            title="Our products"
+            body="BRRR provides multi-vertical products tailored for high-load operations that can operate independently or as modular ecosystems."
+          />
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-5 lg:mt-16 lg:grid-cols-2">
+          {cards.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.05} className="h-full">
               <ProductCard
-                slug={p.slug}
-                label={p.label}
-                {...art[p.slug]}
+                href={productHref(p.slug)}
+                title={p.label}
+                seed={p.slug}
+                award={awards[p.slug]}
+                blurb={blurbs[p.slug]}
               />
-            </RevealItem>
+            </Reveal>
           ))}
-        </RevealStagger>
+        </div>
+
+        {partner ? (
+          <div className="mt-20">
+            <Reveal>
+              <h3 className="wide-xl">
+                <HeadingNumber>+1</HeadingNumber> Partner product
+              </h3>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <Link
+                href={productHref(partner.slug)}
+                className="rounded-card group mt-8 grid grid-cols-1 items-center gap-8 border border-rule bg-ink-soft p-7 transition-colors duration-200 hover:border-accent sm:grid-cols-[9rem_1fr_auto] sm:gap-10"
+              >
+                <div className="relative h-36 w-36 shrink-0 overflow-hidden">
+                  <CoverImage src={objectSrc(partner.slug)} sizes="9rem" />
+                </div>
+                <div>
+                  <p className="label-caps rounded-card inline-block border border-rule px-3 py-1.5 text-[0.625rem] text-muted">
+                    {awards[partner.slug]}
+                  </p>
+                  <h4 className="wide-lg mt-4">{partner.label}</h4>
+                  <p className="mt-3 max-w-[56ch] text-[0.9375rem] leading-relaxed text-muted">
+                    {blurbs[partner.slug]}
+                  </p>
+                </div>
+                <PlusMark className="text-muted group-hover:text-accent sm:self-end" />
+              </Link>
+            </Reveal>
+          </div>
+        ) : null}
       </Container>
     </Section>
   );
 }
 
 function ProductCard({
-  slug,
-  label,
-  shape,
+  href,
+  title,
+  seed,
+  award,
   blurb,
-  bullets,
-}: ProductArt & { slug: string; label: string }) {
+}: {
+  href: string;
+  title: string;
+  seed: string;
+  award?: string;
+  blurb?: string;
+}) {
   return (
     <Link
-      href={productHref(slug)}
-      className="group relative flex h-full min-h-[27rem] flex-col overflow-hidden rounded-card border border-border bg-surface p-7 transition-colors duration-500 hover:border-transparent"
+      href={href}
+      className="rounded-card group flex h-full flex-col overflow-hidden border border-rule bg-ink-soft p-7 transition-colors duration-200 hover:border-accent"
     >
-      {/* Lit fill — the state the source shows on the hovered card. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-card-lit opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-      />
-
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-14 mx-auto aspect-square w-[62%] max-w-[17rem] transition-transform duration-700 group-hover:scale-105"
-      >
-        <ProductGlyph shape={shape} uid={slug} />
-      </span>
-
-      <div className="relative flex items-start justify-between gap-4">
-        <h3 className="display-md max-w-[11ch] text-foreground">{label}</h3>
-        <AwardBadge className="shrink-0 text-foreground/45 transition-colors duration-500 group-hover:text-white/70" />
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="wide-lg">{title}</h3>
+          {blurb ? (
+            <p className="mt-4 max-w-[38ch] text-[0.9375rem] leading-relaxed text-muted">
+              {blurb}
+            </p>
+          ) : null}
+        </div>
+        {award ? (
+          <span className="label-caps rounded-card shrink-0 border border-rule px-3 py-1.5 text-[0.625rem] text-muted">
+            {award}
+          </span>
+        ) : null}
       </div>
 
-      {/* Resting state: `+` bottom-left, description bottom-right. */}
-      <div className="relative mt-auto flex items-end justify-between gap-6 pt-12 transition-opacity duration-300 group-hover:pointer-events-none group-hover:opacity-0">
-        <PlusMark />
-        <p className="max-w-[19rem] text-right text-sm leading-relaxed text-muted">
-          {blurb}
-        </p>
+      {/* The object owns the body of the card rather than floating in it. */}
+      <div className="pointer-events-none relative mt-6 aspect-[4/3] w-full overflow-hidden">
+        <CoverImage
+          src={objectSrc(seed)}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+        />
       </div>
 
-      {/* Hover state: bullets bottom-left, Learn More bottom-right. */}
-      <div className="pointer-events-none absolute inset-x-7 bottom-7 flex items-end justify-between gap-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-        <ul className="space-y-1.5 text-sm leading-relaxed text-white/90">
-          {bullets.map((b) => (
-            <li key={b} className="flex gap-2">
-              <span aria-hidden className="text-white/50">
-                &bull;
-              </span>
-              {b}
-            </li>
-          ))}
-        </ul>
-        <span className="shrink-0 rounded-card bg-white px-5 py-2.5 text-[0.8125rem] font-medium text-black">
-          Learn More
-        </span>
-      </div>
+      <PlusMark className="mt-6 text-muted group-hover:text-accent" />
     </Link>
   );
 }

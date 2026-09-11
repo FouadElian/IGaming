@@ -1,0 +1,234 @@
+{
+  "branding": {
+    "colorScheme": "dark",
+    "fonts": [
+      {
+        "family": "Noto Sans SC",
+        "role": "body"
+      },
+      {
+        "family": "Montserrat",
+        "role": "heading"
+      }
+    ],
+    "colors": {
+      "primary": "#112333",
+      "secondary": "#ECF83C",
+      "accent": "#832CFF",
+      "background": "#112333",
+      "textPrimary": "#832CFF",
+      "link": "#832CFF"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "Noto Sans SC",
+        "heading": "Montserrat"
+      },
+      "fontStacks": {
+        "heading": [
+          "NotoSansSC-Regular",
+          "Arial",
+          "Helvetica Neue",
+          "Helvetica",
+          "sans-serif"
+        ],
+        "body": [
+          "NotoSansSC-Regular",
+          "Arial",
+          "Helvetica Neue",
+          "Helvetica",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "NotoSansSC-Regular",
+          "Arial",
+          "Helvetica Neue",
+          "Helvetica",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "16px",
+        "h2": "48px",
+        "body": "16px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 10,
+      "borderRadius": "5px"
+    },
+    "components": {
+      "input": {
+        "background": "#FFFFFF",
+        "textColor": "#112333",
+        "borderColor": "#586570",
+        "borderRadius": "5px",
+        "borderRadiusCorners": {
+          "topLeft": "5px",
+          "topRight": "5px",
+          "bottomRight": "5px",
+          "bottomLeft": "5px"
+        },
+        "shadow": "none"
+      },
+      "buttonPrimary": {
+        "background": "#832CFF",
+        "textColor": "#FFFFFF",
+        "borderColor": "#832CFF",
+        "borderRadius": "5px",
+        "borderRadiusCorners": {
+          "topLeft": "5px",
+          "topRight": "5px",
+          "bottomRight": "5px",
+          "bottomLeft": "5px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D%220%200%20178%2063%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20data-fc-idx%3D%220%22%3E%3Cpath%20d%3D%22M178%200V57.6C178%2060.1%20176%2062.2%20173.4%2062.2H4.6C2%2062.2%200%2060.1%200%2057.6V14.8C0%2012.3%202%2010.3%204.6%2010.3H167.6L177.1%200H178Z%22%20class%3D%22b%22%20style%3D%22fill%3A%20rgb(255%2C%2064%2C%2064)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M34.3%2030.4C34.3%2035.7%2030.3%2039.6%2024.9%2039.6H21.1V46.6H14.1V21.3H24.9C30.3%2021.3%2034.3%2025.1%2034.3%2030.4ZM27.1%2030.4C27.1%2028.6%2025.9%2027.4%2024.1%2027.4H21.1V33.5H24.1C25.9%2033.5%2027.1%2032.2%2027.1%2030.4Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M37.1%2020H43.9V46.6H37.1V20Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M68.9%2027V46.6H63.7L63.1%2045.2C61.5%2046.5%2059.5%2047.2%2057.2%2047.2%2051.3%2047.2%2047%2042.9%2047%2036.8%2047%2030.7%2051.3%2026.4%2057.2%2026.4%2059.5%2026.4%2061.6%2027.2%2063.2%2028.5L63.9%2027H68.9V27ZM62.5%2036.8C62.5%2034.3%2060.7%2032.4%2058.2%2032.4%2055.6%2032.4%2053.8%2034.3%2053.8%2036.8%2053.8%2039.4%2055.7%2041.3%2058.2%2041.3%2060.7%2041.3%2062.5%2039.4%2062.5%2036.8Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M86.3%2040.7V46.6H81.7C77.4%2046.6%2074.8%2044%2074.8%2039.6V32.2H71.2V30.7L80%2021.3H81.3V27.1H86.2V32.2H81.5V38.5C81.5%2039.9%2082.3%2040.7%2083.8%2040.7H86.3V40.7Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M89.5%2027.1H96.2V46.6H89.5V27.1ZM89.5%2018.9H96.2V24.6H89.5V18.9Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M122.1%2036.8C122.1%2042.9%20117.9%2047.3%20111.9%2047.3%20110.1%2047.3%20108.5%2046.8%20107.1%2046V53.7H100.4V27.1H105L105.9%2028.6C107.5%2027.2%20109.5%2026.4%20111.9%2026.4%20117.9%2026.4%20122.1%2030.7%20122.1%2036.8ZM115.4%2036.8C115.4%2034.3%20113.5%2032.4%20111%2032.4%20108.5%2032.4%20106.6%2034.3%20106.6%2036.8%20106.6%2039.4%20108.5%2041.3%20111%2041.3%20113.5%2041.3%20115.4%2039.4%20115.4%2036.8Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M125%2038.2V27.1H131.7V37.9C131.7%2040%20132.8%2041.2%20134.6%2041.2%20136.4%2041.2%20137.5%2040%20137.5%2037.9V27.1H144.3V38.2C144.3%2043.7%20140.4%2047.3%20134.6%2047.3%20128.8%2047.2%20125%2043.7%20125%2038.2Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M155.8%2047.2C150.4%2047.2%20147.2%2044.4%20147.1%2040.2H153.6C153.6%2041.6%20154.6%2042.3%20155.9%2042.3%20156.9%2042.3%20157.8%2041.8%20157.8%2040.8%20157.8%2039.6%20156.3%2039.3%20154.4%2039%20151.4%2038.5%20147.4%2037.6%20147.4%2032.9%20147.4%2028.9%20150.7%2026.4%20155.8%2026.4%20160.7%2026.4%20164%2029.1%20164%2033H157.7C157.7%2031.8%20156.9%2031.2%20155.6%2031.2%20154.6%2031.2%20153.8%2031.7%20153.8%2032.6%20153.8%2033.7%20155.3%2034%20157.2%2034.3%20160.3%2034.9%20164.4%2035.5%20164.4%2040.5%20164.4%2044.6%20160.9%2047.2%20155.8%2047.2Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3C%2Fsvg%3E",
+      "favicon": "https://platipusgaming.com/favicons/favicon.ico",
+      "ogImage": null,
+      "logoHref": "/en"
+    },
+    "__llm_logo_reasoning": {
+      "selectedIndex": 0,
+      "reasoning": "Selected #0 because it is visible, located in the header, and matches the brand inferred from the URL and page title.",
+      "confidence": 0.9,
+      "source": "llm"
+    },
+    "__llm_button_reasoning": {
+      "primary": {
+        "index": 0,
+        "text": "Try now",
+        "reasoning": "Button #0 with text 'Try now' is the primary CTA due to its action-oriented text and vibrant brand color, making it the most likely candidate for user engagement."
+      },
+      "secondary": {
+        "index": -1,
+        "text": "N/A",
+        "reasoning": "All buttons share the same background color, making it impossible to select a secondary button with a different color."
+      },
+      "confidence": 0.9
+    },
+    "personality": {
+      "tone": "bold",
+      "energy": "high",
+      "targetAudience": "casino game enthusiasts"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.9,
+      "colors": 0.9,
+      "overall": 0.9
+    },
+    "__llm_metadata": {
+      "logoSelection": {
+        "llmCalled": true,
+        "llmSucceeded": true,
+        "finalSource": "llm",
+        "rawLogoSelection": {
+          "selectedLogoIndex": 0,
+          "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, and matches the brand inferred from the URL and page title.",
+          "confidence": 0.9
+        }
+      },
+      "buttonClassification": {
+        "llmCalled": true,
+        "llmSucceeded": true
+      }
+    },
+    "brandName": "Leading casino games development studio",
+    "logo": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D%220%200%20178%2063%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20data-fc-idx%3D%220%22%3E%3Cpath%20d%3D%22M178%200V57.6C178%2060.1%20176%2062.2%20173.4%2062.2H4.6C2%2062.2%200%2060.1%200%2057.6V14.8C0%2012.3%202%2010.3%204.6%2010.3H167.6L177.1%200H178Z%22%20class%3D%22b%22%20style%3D%22fill%3A%20rgb(255%2C%2064%2C%2064)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M34.3%2030.4C34.3%2035.7%2030.3%2039.6%2024.9%2039.6H21.1V46.6H14.1V21.3H24.9C30.3%2021.3%2034.3%2025.1%2034.3%2030.4ZM27.1%2030.4C27.1%2028.6%2025.9%2027.4%2024.1%2027.4H21.1V33.5H24.1C25.9%2033.5%2027.1%2032.2%2027.1%2030.4Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M37.1%2020H43.9V46.6H37.1V20Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M68.9%2027V46.6H63.7L63.1%2045.2C61.5%2046.5%2059.5%2047.2%2057.2%2047.2%2051.3%2047.2%2047%2042.9%2047%2036.8%2047%2030.7%2051.3%2026.4%2057.2%2026.4%2059.5%2026.4%2061.6%2027.2%2063.2%2028.5L63.9%2027H68.9V27ZM62.5%2036.8C62.5%2034.3%2060.7%2032.4%2058.2%2032.4%2055.6%2032.4%2053.8%2034.3%2053.8%2036.8%2053.8%2039.4%2055.7%2041.3%2058.2%2041.3%2060.7%2041.3%2062.5%2039.4%2062.5%2036.8Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M86.3%2040.7V46.6H81.7C77.4%2046.6%2074.8%2044%2074.8%2039.6V32.2H71.2V30.7L80%2021.3H81.3V27.1H86.2V32.2H81.5V38.5C81.5%2039.9%2082.3%2040.7%2083.8%2040.7H86.3V40.7Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M89.5%2027.1H96.2V46.6H89.5V27.1ZM89.5%2018.9H96.2V24.6H89.5V18.9Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M122.1%2036.8C122.1%2042.9%20117.9%2047.3%20111.9%2047.3%20110.1%2047.3%20108.5%2046.8%20107.1%2046V53.7H100.4V27.1H105L105.9%2028.6C107.5%2027.2%20109.5%2026.4%20111.9%2026.4%20117.9%2026.4%20122.1%2030.7%20122.1%2036.8ZM115.4%2036.8C115.4%2034.3%20113.5%2032.4%20111%2032.4%20108.5%2032.4%20106.6%2034.3%20106.6%2036.8%20106.6%2039.4%20108.5%2041.3%20111%2041.3%20113.5%2041.3%20115.4%2039.4%20115.4%2036.8Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M125%2038.2V27.1H131.7V37.9C131.7%2040%20132.8%2041.2%20134.6%2041.2%20136.4%2041.2%20137.5%2040%20137.5%2037.9V27.1H144.3V38.2C144.3%2043.7%20140.4%2047.3%20134.6%2047.3%20128.8%2047.2%20125%2043.7%20125%2038.2Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M155.8%2047.2C150.4%2047.2%20147.2%2044.4%20147.1%2040.2H153.6C153.6%2041.6%20154.6%2042.3%20155.9%2042.3%20156.9%2042.3%20157.8%2041.8%20157.8%2040.8%20157.8%2039.6%20156.3%2039.3%20154.4%2039%20151.4%2038.5%20147.4%2037.6%20147.4%2032.9%20147.4%2028.9%20150.7%2026.4%20155.8%2026.4%20160.7%2026.4%20164%2029.1%20164%2033H157.7C157.7%2031.8%20156.9%2031.2%20155.6%2031.2%20154.6%2031.2%20153.8%2031.7%20153.8%2032.6%20153.8%2033.7%20155.3%2034%20157.2%2034.3%20160.3%2034.9%20164.4%2035.5%20164.4%2040.5%20164.4%2044.6%20160.9%2047.2%20155.8%2047.2Z%22%20class%3D%22a%22%20style%3D%22fill%3A%20rgb(255%2C%20255%2C%20255)%20!important%3B%22%2F%3E%3C%2Fsvg%3E"
+  },
+  "metadata": {
+    "title": "Leading casino games development studio - Platipus Limited",
+    "og:image": "",
+    "twitter:description": "Leading casino games development studio",
+    "description": "Leading casino games development studio",
+    "theme-color": "#ffffff",
+    "twitter:site": "https://platipusgaming.com",
+    "twitter:card": "summary",
+    "twitter:image": "",
+    "og:url": "https://platipusgaming.com",
+    "msapplication-TileImage": "/favicons/mstile-144x144.png",
+    "twitter:title": "Platipus",
+    "viewport": "width=device-width,minimum-scale=1,maximum-scale=1,user-scalable=no",
+    "msapplication-TileColor": "#832cff",
+    "og:title": "Platipus",
+    "og:type": "company",
+    "favicon": "https://platipusgaming.com/favicons/favicon.ico",
+    "scrapeId": "01a0887e-c424-7288-b2d4-045470a5309d",
+    "sourceURL": "https://platipusgaming.com/en",
+    "url": "https://platipusgaming.com/en",
+    "statusCode": 200,
+    "contentType": "text/html; charset=utf-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "6615000e-11c0-4b59-9faf-cc6d1abc11dc",
+    "creditsUsed": 1,
+    "concurrencyLimited": true,
+    "concurrencyQueueDurationMs": 19876
+  },
+  "images": [
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_medium/public/media/games/2021-08/700%D1%85400%20%281%29.jpg?h=9bad9498&itok=tFUmlz6x",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2025-09/4%20%281%29_3.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-08/Volcano_Coins_1310x400.png?h=76512fe5&itok=jKIy0zML",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-07/Super-Piggy-Inferno-310%D1%85400.png?h=76512fe5&itok=bXI2HW6T",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-06/Aztec-Tower-310x400.png?h=76512fe5&itok=jCVhxEzb",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/slider/public/media/images/2026-08/3-Royal-Bags-Super-1300%D1%85400.png?h=3623f206&itok=6o7m4zmL",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/news6045/public/media/news/2026-09/1810616662.jpg?h=b48714fe&itok=pIU9Qgew",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_medium/public/media/games/2021-08/2Might-of-Zeus-800%D1%85600.png?h=d0868c30&itok=DK_LlFMS",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-12/Veligames-for-our-website.png?itok=HhzunQtZ",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-05/Atlantic-City.png?itok=Epi-uJTc",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-08/Gamblizard-for-our-website.png?itok=0NyCrUq_",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/OCR-for-our-website.png?itok=OrN9b_Hu",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-05/CasinoReview.net_.png?itok=GE5Yk3hy",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2025-09/5%20%281%29_3.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/Imigliori--for-our-website.png?itok=vqLOLEx7",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-05/Charge-the-Reels-310x400.png?h=76512fe5&itok=SI-Y2mKa",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/Gamblers-Pick-for-our-website.png?itok=lb8RJ5cc",
+    "https://platipusgaming.com/images/talk.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2025-09/3%20%285%29_3.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-08/marvn-for-our-website.png?itok=Ux4XDJS1",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-05/Apuesta-Total.png?itok=HThSb9aA",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/NonStopBonus.png?itok=YkcOPy6q",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2021-07/1.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_medium/public/media/games/2021-08/7-%26-Hot-Fruits700%D1%85400.jpg?h=9bad9498&itok=hem58QCR",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-10/Agreegain-for-our-website.png?itok=TYEvPtSf",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2021-08/Pirate%27s-Map.jpg?h=76512fe5&itok=CR4_5Qea",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-06/Betmaster-for-our-website.png?itok=7hwTD4lL",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-06/Torrero-for-our-website.png?itok=ubWNLQ60",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2021-07/7-%26-Hot-Fruits.jpg?h=76512fe5&itok=GLhEC1z0",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-07/Pig-of-Thunder-310x400.png?h=76512fe5&itok=DUpM2hur",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/news6045/public/media/news/2026-09/NEW-Partnership-2.jpg?h=b48714fe&itok=pFA6ag_z",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-07/Super-Charge-the-Reels-310x400.png?h=76512fe5&itok=55SRPy4m",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2021-07/Wild-Spin.jpg?h=76512fe5&itok=U1bumLCp",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-09/Estrela-Bet.png?itok=3WR0pZU-",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2026-08/3-Royal-Bags-Super-1600x818_0.jpg",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2021-07/6.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-05/Fortune-Ways-X10-310%D1%85400.png?h=76512fe5&itok=FpzSFUen",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-08/3-Royal-Bags-Super-310%D1%85400.png?h=76512fe5&itok=UY8s_Sau",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-06/Princess-of-Elements-310x400.png?h=76512fe5&itok=ANvdCFk7",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/slider/public/media/images/2026-08/3-Volcanoes-Blast-1300%D1%85400.png?h=3623f206&itok=5KS4owWz",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2026-05/Blazing-Roulette-310x400.png?h=76512fe5&itok=TyWbmrai",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/Truffa-for-our-website.png?itok=nsr64HQa",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2021-07/Might-of-zeus.jpg?h=76512fe5&itok=9FpooHF1",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2021-07/promises.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-11/Comeon-for-our-website.png?itok=sPmmiNGO",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_medium/public/media/games/2021-08/700%D1%85400.jpg?h=9bad9498&itok=BYMIeeQb",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-09/Jacks.NL-for-our-website.png?itok=mbfeIloX",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/news6045/public/media/news/2026-09/Platipus-Giveaway-600x450.png?h=b48714fe&itok=k2Cjap4Q",
+    "https://new-bo.platipusgaming.com/sites/default/files/media/images/2021-07/2.png",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_thumb/public/media/games/main_image/2021-08/Aztec-Coins.jpg?h=76512fe5&itok=AHmkAens",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/news6045/public/media/news/2026-09/Untitled%20design%20%2811%29_1.png?h=b48714fe&itok=XarVgbbu",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-06/%D1%81asinospotfr-for-our-website.png?itok=A94L0d8w",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/games_medium/public/media/games/2021-08/700%D1%85400%20%282%29.jpg?h=9bad9498&itok=ZYUT2LCx",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/media_partners/logo/2026-09/OnlyGaming-for-our-website.png?itok=h_1CvD02",
+    "https://new-bo.platipusgaming.com/sites/default/files/styles/clients/public/media/clients/logo/2025-08/Qtech.png?itok=Sx-JnidG",
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  ],
+  "warning": "This scrape job was throttled at your current concurrency limit. If you'd like to scrape faster, you can upgrade your plan."
+}
